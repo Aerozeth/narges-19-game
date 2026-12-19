@@ -356,12 +356,12 @@
            ========================================================================= */
         const CONFIG = {
             pxPerMeter: 7,            // هر ۷ پیکسل صعود = ۱ متر
-            gravity: 1220,            // جاذبه‌ی استاندارد و روان (قوسِ پرش نرم و طبیعی، نه زیادی تیز)
-            jumpVel: -678,            // حداکثر ارتفاع پرش ≈ ۱۸۸ پیکسل، زمانِ پرواز ≈ ۱.۱۱ ثانیه
-            springVel: -1085,
-            stompVel: -820,
-            jetpackSpeed: -940,
-            jetpackDuration: 1.95,
+            gravity: 1220,            // جاذبه‌ی استاندارد و روان
+            jumpVel: -702,            // پرش کمی بلندتر و خوش‌دست‌تر (حداکثر ارتفاع ≈ ۲۰۲ پیکسل)
+            springVel: -1110,
+            stompVel: -840,
+            jetpackSpeed: -950,
+            jetpackDuration: 2.15,
             maxColW: 480,
             storageKey: 'narges_19_infinite_jump_v4',
 
@@ -1477,18 +1477,18 @@
            ========================================================================= */
         function spawnPlatformRow(y) {
             const meters = Math.max(0, Math.round((G.baseGroundY - y) / CONFIG.pxPerMeter));
-            const diff = clamp(meters / 1800, 0, 1);
-            const lateDiff = clamp((meters - 1800) / 2600, 0, 1);
+            const diff = clamp(meters / 2400, 0, 1);
+            const lateDiff = clamp((meters - 2400) / 3000, 0, 1);
 
             let type = 'normal';
             const r = Math.random();
-            const canSpawnVanish = meters > 200
+            const canSpawnVanish = meters > 280
                 && G.lastRowType !== 'vanish'
                 && (G.lastSolidPlatY - y) <= 98;
 
-            if (meters > 85 && r < lerp(0.2, 0.56, diff) + lateDiff * 0.1) {
+            if (meters > 130 && r < lerp(0.16, 0.46, diff) + lateDiff * 0.08) {
                 type = 'moving';
-            } else if (canSpawnVanish && r > lerp(0.88, 0.74, diff)) {
+            } else if (canSpawnVanish && r > lerp(0.91, 0.79, diff)) {
                 type = 'vanish';
             }
 
@@ -1497,7 +1497,7 @@
                 G.lastSolidPlatY = y;
             }
 
-            const w = Math.round(lerp(74, 48, diff) - lateDiff * 5);
+            const w = Math.round(lerp(82, 56, diff) - lateDiff * 5);
             const margin = 14;
             const x = margin + Math.random() * Math.max(20, colW - w - margin * 2);
 
@@ -1507,7 +1507,7 @@
                 w,
                 h: 15,
                 type, // 'normal' | 'moving' | 'vanish' | 'break'
-                vx: type === 'moving' ? (Math.random() < 0.5 ? -1 : 1) * (lerp(72, 178, diff) + lateDiff * 32) : 0,
+                vx: type === 'moving' ? (Math.random() < 0.5 ? -1 : 1) * (lerp(58, 145, diff) + lateDiff * 24) : 0,
                 used: false,
                 broken: false,
                 fallVy: 0,
@@ -1516,8 +1516,8 @@
             G.platforms.push(plat);
 
             // پلتفرمِ شکننده‌ی تله‌ای کنارِ مسیر اصلی
-            if (meters > 120 && Math.random() < lerp(0.14, 0.34, diff)) {
-                const sideW = Math.round(lerp(62, 46, diff));
+            if (meters > 180 && Math.random() < lerp(0.12, 0.28, diff)) {
+                const sideW = Math.round(lerp(66, 50, diff));
                 const sideX = x > colW * 0.5
                     ? margin + Math.random() * Math.max(10, x - sideW - 28)
                     : clamp(x + w + 22 + Math.random() * Math.max(10, colW - x - w - sideW - 28), margin, colW - sideW - margin);
@@ -1540,10 +1540,10 @@
             // آیتم‌های ویژه (گل نرگس فنری، فانوس جت‌پک، سپر ماه، سکه‌ی طلایی ۱۹، ستاره)
             if (type !== 'vanish') {
                 const pr = Math.random();
-                const springCut = lerp(0.08, 0.055, diff);
-                const jetpackCut = springCut + 0.016;
-                const shieldCut = jetpackCut + 0.015;
-                const coin19Cut = shieldCut + 0.055;
+                const springCut = lerp(0.105, 0.075, diff);
+                const jetpackCut = springCut + 0.024;
+                const shieldCut = jetpackCut + 0.024;
+                const coin19Cut = shieldCut + 0.06;
 
                 if (pr < springCut) {
                     G.pickups.push({
@@ -1554,7 +1554,7 @@
                         collected: false,
                         phase: Math.random() * Math.PI * 2
                     });
-                } else if (meters > 240 && pr < jetpackCut) {
+                } else if (meters > 200 && pr < jetpackCut) {
                     G.pickups.push({
                         kind: 'jetpack',
                         plat,
@@ -1563,7 +1563,7 @@
                         collected: false,
                         phase: Math.random() * Math.PI * 2
                     });
-                } else if (meters > 200 && pr < shieldCut && !G.player.hasShield) {
+                } else if (meters > 150 && pr < shieldCut && !G.player.hasShield) {
                     G.pickups.push({
                         kind: 'shield',
                         plat,
@@ -1594,17 +1594,17 @@
                 }
             }
 
-            // ابرِ اخمو و ابرِ طوفانیِ سریع
-            if (meters > 160 && Math.random() < lerp(0.085, 0.22, diff) + lateDiff * 0.05) {
+            // ابرِ خطرناک و ابرِ طوفانیِ سریع (کمی آرام‌تر و با فاصله‌ی منصفانه‌تر)
+            if (meters > 240 && Math.random() < lerp(0.06, 0.16, diff) + lateDiff * 0.04) {
                 const lastEnemy = G.enemies[G.enemies.length - 1];
-                if (!lastEnemy || Math.abs(lastEnemy.y - (y - 44)) > 175) {
-                    const isFast = meters > 750 && Math.random() < lerp(0.25, 0.55, diff);
-                    const baseSpd = isFast ? lerp(115, 188, diff) + lateDiff * 24 : lerp(60, 128, diff) + lateDiff * 18;
+                if (!lastEnemy || Math.abs(lastEnemy.y - (y - 44)) > 220) {
+                    const isFast = meters > 1000 && Math.random() < lerp(0.2, 0.45, diff);
+                    const baseSpd = isFast ? lerp(95, 152, diff) + lateDiff * 20 : lerp(50, 105, diff) + lateDiff * 14;
                     G.enemies.push({
                         x: 42 + Math.random() * Math.max(40, colW - 84),
                         y: y - 44,
                         vx: (Math.random() < 0.5 ? -1 : 1) * baseSpd,
-                        r: isFast ? 21 : 22,
+                        r: isFast ? 20 : 21,
                         isFast,
                         alive: true,
                         phase: Math.random() * Math.PI * 2
@@ -1616,14 +1616,14 @@
         function ensurePlatformsUpTo(targetY) {
             while (G.highestPlatY > targetY) {
                 const meters = Math.max(0, Math.round((G.baseGroundY - G.highestPlatY) / CONFIG.pxPerMeter));
-                const diff = clamp(meters / 1800, 0, 1);
-                const lateDiff = clamp((meters - 1800) / 2600, 0, 1);
-                let gap = lerp(64, 118, diff) + lateDiff * 14 + Math.random() * lerp(24, 28, diff);
-                gap = Math.min(gap, 162);
+                const diff = clamp(meters / 2400, 0, 1);
+                const lateDiff = clamp((meters - 2400) / 3000, 0, 1);
+                let gap = lerp(58, 106, diff) + lateDiff * 12 + Math.random() * lerp(20, 24, diff);
+                gap = Math.min(gap, 152);
 
-                // تضمین ریاضیِ بدون بن‌بست نسبت به حداکثر پرش ۱۸۸ پیکسلی
+                // تضمین ریاضیِ بدون بن‌بست نسبت به حداکثر پرش ۲۰۲ پیکسلی
                 if (G.lastRowType === 'vanish') {
-                    const maxGapToSolid = Math.max(62, 166 - (G.lastSolidPlatY - G.highestPlatY));
+                    const maxGapToSolid = Math.max(58, 156 - (G.lastSolidPlatY - G.highestPlatY));
                     gap = Math.min(gap, maxGapToSolid);
                 }
 
@@ -1845,8 +1845,8 @@
                 }
 
                 if (P.vy > 0 && !pl.broken && !pl.used) {
-                    const hitX = P.x + 15 > pl.x && P.x - 15 < pl.x + pl.w;
-                    const hitY = prevBottom <= pl.y + 10 && currBottom >= pl.y - 2;
+                    const hitX = P.x + 18 > pl.x && P.x - 18 < pl.x + pl.w;
+                    const hitY = prevBottom <= pl.y + 11 && currBottom >= pl.y - 2;
                     if (hitX && hitY) {
                         if (pl.type === 'break') {
                             pl.broken = true;
@@ -1951,8 +1951,8 @@
                 }
 
                 const dist = Math.hypot(P.x - en.x, P.y - en.y);
-                if (en.alive && dist < P.radius + en.r - 3) {
-                    if (P.jetpackTimer > 0 || (P.vy > 0 && P.y < en.y - 4)) {
+                if (en.alive && dist < P.radius + en.r - 6) {
+                    if (P.jetpackTimer > 0 || (P.vy > 0 && P.y < en.y + 4)) {
                         en.alive = false;
                         if (P.jetpackTimer <= 0) P.vy = CONFIG.stompVel;
                         P.mood = 'happy';
@@ -2138,7 +2138,7 @@
             if (isNewRecord && G.maxMeters > 0) {
                 newRecordBadge.classList.remove('hidden');
                 overTitle.textContent = 'رکوردِ تازه ثبت شد!';
-                overSub.textContent = '  هه، عالی بود عشق من. بفرست برای علی ببین به گرد پات میرسه یا نههه  ';
+                overSub.textContent = 'هه، عالی بود عشق من. بفرست برای علی ببین به گرد پات میرسه یا نههه';
             } else {
                 newRecordBadge.classList.add('hidden');
                 if (G.maxMeters >= 4500) {
