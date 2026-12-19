@@ -357,11 +357,11 @@
         const CONFIG = {
             pxPerMeter: 7,            // هر ۷ پیکسل صعود = ۱ متر
             gravity: 1220,            // جاذبه‌ی استاندارد و روان
-            jumpVel: -702,            // پرش کمی بلندتر و خوش‌دست‌تر (حداکثر ارتفاع ≈ ۲۰۲ پیکسل)
-            springVel: -1110,
-            stompVel: -840,
-            jetpackSpeed: -950,
-            jetpackDuration: 2.15,
+            jumpVel: -690,            // نقطه‌ی طلاییِ پرش (حداکثر ارتفاع ≈ ۱۹۵ پیکسل)
+            springVel: -1098,
+            stompVel: -830,
+            jetpackSpeed: -945,
+            jetpackDuration: 2.05,
             maxColW: 480,
             storageKey: 'narges_19_infinite_jump_v4',
 
@@ -1477,18 +1477,18 @@
            ========================================================================= */
         function spawnPlatformRow(y) {
             const meters = Math.max(0, Math.round((G.baseGroundY - y) / CONFIG.pxPerMeter));
-            const diff = clamp(meters / 2400, 0, 1);
-            const lateDiff = clamp((meters - 2400) / 3000, 0, 1);
+            const diff = clamp(meters / 2050, 0, 1);
+            const lateDiff = clamp((meters - 2050) / 2800, 0, 1);
 
             let type = 'normal';
             const r = Math.random();
-            const canSpawnVanish = meters > 280
+            const canSpawnVanish = meters > 230
                 && G.lastRowType !== 'vanish'
                 && (G.lastSolidPlatY - y) <= 98;
 
-            if (meters > 130 && r < lerp(0.16, 0.46, diff) + lateDiff * 0.08) {
+            if (meters > 105 && r < lerp(0.18, 0.51, diff) + lateDiff * 0.09) {
                 type = 'moving';
-            } else if (canSpawnVanish && r > lerp(0.91, 0.79, diff)) {
+            } else if (canSpawnVanish && r > lerp(0.895, 0.765, diff)) {
                 type = 'vanish';
             }
 
@@ -1497,7 +1497,7 @@
                 G.lastSolidPlatY = y;
             }
 
-            const w = Math.round(lerp(82, 56, diff) - lateDiff * 5);
+            const w = Math.round(lerp(78, 52, diff) - lateDiff * 5);
             const margin = 14;
             const x = margin + Math.random() * Math.max(20, colW - w - margin * 2);
 
@@ -1507,7 +1507,7 @@
                 w,
                 h: 15,
                 type, // 'normal' | 'moving' | 'vanish' | 'break'
-                vx: type === 'moving' ? (Math.random() < 0.5 ? -1 : 1) * (lerp(58, 145, diff) + lateDiff * 24) : 0,
+                vx: type === 'moving' ? (Math.random() < 0.5 ? -1 : 1) * (lerp(66, 162, diff) + lateDiff * 28) : 0,
                 used: false,
                 broken: false,
                 fallVy: 0,
@@ -1516,8 +1516,8 @@
             G.platforms.push(plat);
 
             // پلتفرمِ شکننده‌ی تله‌ای کنارِ مسیر اصلی
-            if (meters > 180 && Math.random() < lerp(0.12, 0.28, diff)) {
-                const sideW = Math.round(lerp(66, 50, diff));
+            if (meters > 150 && Math.random() < lerp(0.13, 0.31, diff)) {
+                const sideW = Math.round(lerp(64, 48, diff));
                 const sideX = x > colW * 0.5
                     ? margin + Math.random() * Math.max(10, x - sideW - 28)
                     : clamp(x + w + 22 + Math.random() * Math.max(10, colW - x - w - sideW - 28), margin, colW - sideW - margin);
@@ -1540,10 +1540,10 @@
             // آیتم‌های ویژه (گل نرگس فنری، فانوس جت‌پک، سپر ماه، سکه‌ی طلایی ۱۹، ستاره)
             if (type !== 'vanish') {
                 const pr = Math.random();
-                const springCut = lerp(0.105, 0.075, diff);
-                const jetpackCut = springCut + 0.024;
-                const shieldCut = jetpackCut + 0.024;
-                const coin19Cut = shieldCut + 0.06;
+                const springCut = lerp(0.092, 0.065, diff);
+                const jetpackCut = springCut + 0.02;
+                const shieldCut = jetpackCut + 0.019;
+                const coin19Cut = shieldCut + 0.058;
 
                 if (pr < springCut) {
                     G.pickups.push({
@@ -1554,7 +1554,7 @@
                         collected: false,
                         phase: Math.random() * Math.PI * 2
                     });
-                } else if (meters > 200 && pr < jetpackCut) {
+                } else if (meters > 220 && pr < jetpackCut) {
                     G.pickups.push({
                         kind: 'jetpack',
                         plat,
@@ -1563,7 +1563,7 @@
                         collected: false,
                         phase: Math.random() * Math.PI * 2
                     });
-                } else if (meters > 150 && pr < shieldCut && !G.player.hasShield) {
+                } else if (meters > 175 && pr < shieldCut && !G.player.hasShield) {
                     G.pickups.push({
                         kind: 'shield',
                         plat,
@@ -1594,17 +1594,17 @@
                 }
             }
 
-            // ابرِ خطرناک و ابرِ طوفانیِ سریع (کمی آرام‌تر و با فاصله‌ی منصفانه‌تر)
-            if (meters > 240 && Math.random() < lerp(0.06, 0.16, diff) + lateDiff * 0.04) {
+            // ابرِ خطرناک و ابرِ طوفانیِ سریع (چالشی و منصفانه)
+            if (meters > 195 && Math.random() < lerp(0.072, 0.19, diff) + lateDiff * 0.045) {
                 const lastEnemy = G.enemies[G.enemies.length - 1];
-                if (!lastEnemy || Math.abs(lastEnemy.y - (y - 44)) > 220) {
-                    const isFast = meters > 1000 && Math.random() < lerp(0.2, 0.45, diff);
-                    const baseSpd = isFast ? lerp(95, 152, diff) + lateDiff * 20 : lerp(50, 105, diff) + lateDiff * 14;
+                if (!lastEnemy || Math.abs(lastEnemy.y - (y - 44)) > 195) {
+                    const isFast = meters > 860 && Math.random() < lerp(0.22, 0.5, diff);
+                    const baseSpd = isFast ? lerp(105, 170, diff) + lateDiff * 22 : lerp(55, 116, diff) + lateDiff * 16;
                     G.enemies.push({
                         x: 42 + Math.random() * Math.max(40, colW - 84),
                         y: y - 44,
                         vx: (Math.random() < 0.5 ? -1 : 1) * baseSpd,
-                        r: isFast ? 20 : 21,
+                        r: isFast ? 20.5 : 21.5,
                         isFast,
                         alive: true,
                         phase: Math.random() * Math.PI * 2
@@ -1616,14 +1616,14 @@
         function ensurePlatformsUpTo(targetY) {
             while (G.highestPlatY > targetY) {
                 const meters = Math.max(0, Math.round((G.baseGroundY - G.highestPlatY) / CONFIG.pxPerMeter));
-                const diff = clamp(meters / 2400, 0, 1);
-                const lateDiff = clamp((meters - 2400) / 3000, 0, 1);
-                let gap = lerp(58, 106, diff) + lateDiff * 12 + Math.random() * lerp(20, 24, diff);
-                gap = Math.min(gap, 152);
+                const diff = clamp(meters / 2050, 0, 1);
+                const lateDiff = clamp((meters - 2050) / 2800, 0, 1);
+                let gap = lerp(61, 112, diff) + lateDiff * 13 + Math.random() * lerp(22, 26, diff);
+                gap = Math.min(gap, 158);
 
-                // تضمین ریاضیِ بدون بن‌بست نسبت به حداکثر پرش ۲۰۲ پیکسلی
+                // تضمین ریاضیِ بدون بن‌بست نسبت به حداکثر پرش ۱۹۵ پیکسلی
                 if (G.lastRowType === 'vanish') {
-                    const maxGapToSolid = Math.max(58, 156 - (G.lastSolidPlatY - G.highestPlatY));
+                    const maxGapToSolid = Math.max(60, 162 - (G.lastSolidPlatY - G.highestPlatY));
                     gap = Math.min(gap, maxGapToSolid);
                 }
 
@@ -1845,8 +1845,8 @@
                 }
 
                 if (P.vy > 0 && !pl.broken && !pl.used) {
-                    const hitX = P.x + 18 > pl.x && P.x - 18 < pl.x + pl.w;
-                    const hitY = prevBottom <= pl.y + 11 && currBottom >= pl.y - 2;
+                    const hitX = P.x + 16.5 > pl.x && P.x - 16.5 < pl.x + pl.w;
+                    const hitY = prevBottom <= pl.y + 10.5 && currBottom >= pl.y - 2;
                     if (hitX && hitY) {
                         if (pl.type === 'break') {
                             pl.broken = true;
@@ -1951,8 +1951,8 @@
                 }
 
                 const dist = Math.hypot(P.x - en.x, P.y - en.y);
-                if (en.alive && dist < P.radius + en.r - 6) {
-                    if (P.jetpackTimer > 0 || (P.vy > 0 && P.y < en.y + 4)) {
+                if (en.alive && dist < P.radius + en.r - 4.5) {
+                    if (P.jetpackTimer > 0 || (P.vy > 0 && P.y < en.y)) {
                         en.alive = false;
                         if (P.jetpackTimer <= 0) P.vy = CONFIG.stompVel;
                         P.mood = 'happy';
