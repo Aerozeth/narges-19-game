@@ -1,0 +1,2972 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#0b1326">
+    <title>پرشِ نرگس تا بی‌نهایت • ۱۹ سالگی 🌙🎂</title>
+    <!-- پیش‌نمایش شیک لینک هنگام ارسال در تلگرام -->
+    <meta property="og:title" content="پرشِ نرگس تا بی‌نهایت • ۱۹ سالگی 🌙🎂">
+    <meta property="og:description" content="یه بازی بی‌نهایت و اختصاصی برای ۲۸ آذر و ۱۹ سالگیت — ببینم تا کجای آسمون می‌تونی بری بالا!">
+    <meta property="og:type" content="website">
+
+    <!-- فونت فارسی وزیرمتن -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        /* تنظیمات پایه برای اجرای تمام‌صفحه، روان و بدون اسکرول در گوشی */
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            height: 100dvh;
+            overflow: hidden;
+            font-family: 'Vazirmatn', sans-serif;
+            background-color: #0b1326;
+            color: #fdf8ef;
+            overscroll-behavior: none;
+        }
+
+        #gameCanvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+            touch-action: none;
+        }
+
+        /* کارت‌ها و دکمه‌های گرم و دست‌ساز */
+        .story-card {
+            background: linear-gradient(180deg, rgba(20, 29, 51, 0.93) 0%, rgba(12, 18, 35, 0.97) 100%);
+            border: 1.5px solid rgba(246, 217, 146, 0.34);
+            box-shadow: 0 24px 54px rgba(3, 7, 18, 0.72), inset 0 1px 0 rgba(255, 250, 235, 0.08);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        .hud-chip {
+            background: rgba(11, 19, 38, 0.72);
+            border: 1px solid rgba(246, 217, 146, 0.25);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.32);
+        }
+
+        .btn-gold {
+            background: linear-gradient(180deg, #f8da84 0%, #e2a83f 100%);
+            color: #1e1308;
+            border: 1.5px solid #fff5d6;
+            box-shadow: 0 4px 0 #9b6616, 0 10px 24px rgba(226, 168, 63, 0.28);
+            transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.15s ease;
+        }
+
+        .btn-gold:hover {
+            filter: brightness(1.04);
+        }
+
+        .btn-gold:active {
+            transform: translateY(3px);
+            box-shadow: 0 1px 0 #9b6616, 4px 4px 10px rgba(226, 168, 63, 0.2);
+        }
+
+        .btn-ghost {
+            background: rgba(255, 248, 235, 0.07);
+            color: #f6ead4;
+            border: 1px solid rgba(246, 217, 146, 0.26);
+            transition: background 0.15s ease, transform 0.12s ease, border-color 0.15s ease;
+        }
+
+        .btn-ghost:hover {
+            background: rgba(246, 217, 146, 0.14);
+            border-color: rgba(246, 217, 146, 0.5);
+        }
+
+        .btn-ghost:active {
+            transform: scale(0.96);
+        }
+
+        /* متنِ فشفشه‌ی آسمون (رندرِ بومی و شفافِ فارسی بدون هیچ باگِ Canvas) */
+        .sky-fw-text {
+            position: fixed;
+            pointer-events: none;
+            direction: rtl;
+            text-align: center;
+            white-space: nowrap;
+            max-width: 92vw;
+            color: #fffaf0;
+            letter-spacing: 0;
+            will-change: transform, opacity;
+            line-height: 1.45;
+            font-weight: 900;
+            padding: 0 6px;
+        }
+
+        @keyframes popIn {
+            0% { opacity: 0; transform: scale(0.92) translateY(14px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        .pop-in {
+            animation: popIn 0.34s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes toastDrop {
+            0% { opacity: 0; transform: translate(-50%, -12px) scale(0.96); }
+            18% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+            82% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+            100% { opacity: 0; transform: translate(-50%, -8px) scale(0.98); }
+        }
+
+        .toast-drop {
+            animation: toastDrop 3.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        .thin-scroll {
+            scrollbar-width: thin;
+            scrollbar-color: rgba(246, 217, 146, 0.3) transparent;
+        }
+    </style>
+</head>
+<body class="relative overflow-hidden">
+
+    <!-- ==================== بوم اصلی بازی (تمام‌صفحه) ==================== -->
+    <canvas id="gameCanvas"></canvas>
+
+    <!-- ==================== لایه‌ی شفاف متنِ فشفشه‌های عاشقانه ==================== -->
+    <div id="fireworkTextLayer" class="fixed inset-0 z-[5] pointer-events-none overflow-hidden"></div>
+
+    <!-- ==================== لایه‌ی HUD سبک و خلوت داخل بازی ==================== -->
+    <div id="hudLayer" class="hidden fixed inset-0 z-10 pointer-events-none">
+        <div class="max-w-lg mx-auto px-3.5 pt-3 flex items-start justify-between gap-2">
+            <!-- سمت راست: ارتفاع، امتیاز و لایه‌ی فعلی آسمون -->
+            <div class="hud-chip rounded-2xl px-3.5 py-2 flex items-center gap-3">
+                <div>
+                    <div class="flex items-baseline gap-1">
+                        <span id="hudMeters" class="text-xl sm:text-2xl font-black text-[#fff4d2] leading-none tabular-nums">۰</span>
+                        <span class="text-[11px] font-bold text-[#f6d992]">متر</span>
+                    </div>
+                    <div id="hudBiome" class="text-[10px] font-semibold text-[#cbd5e1] mt-0.5">دشتِ شبانه‌ی نرگس</div>
+                </div>
+                <div class="h-7 w-px bg-white/10"></div>
+                <div class="text-center">
+                    <div class="text-[9px] text-[#94a3b8] font-bold">امتیاز</div>
+                    <div id="hudScore" class="text-xs sm:text-sm font-black text-[#f9a8d4] tabular-nums">۰</div>
+                </div>
+                <div class="h-7 w-px bg-white/10 hidden sm:block"></div>
+                <div class="hidden sm:flex items-center justify-center w-7 h-7 rounded-full bg-[#f8da84]/15 border border-[#f8da84]/45 text-[11px] font-black text-[#f8da84]">
+                    ۱۹
+                </div>
+            </div>
+
+            <!-- سمت چپ: نشانگر سپر + دکمه‌های صدا و مکث -->
+            <div class="flex items-center gap-1.5 pointer-events-auto">
+                <div id="hudShieldBadge" class="hidden hud-chip px-2.5 h-10 rounded-xl items-center gap-1.5 text-[11px] font-extrabold text-[#7dd3fc] border-[#7dd3fc]/45">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3z"/>
+                    </svg>
+                    <span>سپر</span>
+                </div>
+
+                <button id="muteBtn" type="button" aria-label="تغییر صدا" class="hud-chip w-10 h-10 rounded-xl flex items-center justify-center text-[#f6ead4] hover:border-[#f6d992]/60 active:scale-95 transition cursor-pointer">
+                    <svg id="soundOnIcon" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                        <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+                    </svg>
+                    <svg id="soundOffIcon" class="w-5 h-5 hidden text-rose-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                        <line x1="23" y1="9" x2="17" y2="15"></line>
+                        <line x1="17" y1="9" x2="23" y2="15"></line>
+                    </svg>
+                </button>
+
+                <button id="pauseBtn" type="button" aria-label="توقف" class="hud-chip w-10 h-10 rounded-xl flex items-center justify-center text-[#f6ead4] hover:border-[#f6d992]/60 active:scale-95 transition cursor-pointer">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+                        <rect x="6" y="5" width="4" height="14" rx="1.2"></rect>
+                        <rect x="14" y="5" width="4" height="14" rx="1.2"></rect>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- بنر لطیف برای رد کردن لایه‌های آسمون -->
+        <div id="skyToast" class="hidden fixed top-20 left-1/2 -translate-x-1/2 z-20 px-4 py-2 rounded-2xl story-card border-[#f6d992]/55 text-center max-w-[90vw]">
+            <div id="skyToastTitle" class="text-xs sm:text-sm font-black text-[#fff4d2]"></div>
+            <div id="skyToastSub" class="text-[10px] text-[#cbd5e1] mt-0.5"></div>
+        </div>
+
+        <!-- راهنمای محوشونده در ثانیه‌های اول -->
+        <div id="controlTip" class="fixed bottom-6 left-1/2 -translate-x-1/2 hud-chip rounded-full px-4 py-1.5 text-[11px] font-semibold text-[#e2e8f0] whitespace-nowrap transition-opacity duration-700">
+            انگشتت رو چپ و راست بکش — از لبه‌های صفحه هم رد می‌شی
+        </div>
+    </div>
+
+    <!-- ==================== ۱. صفحه‌ی شروع با پرتره‌ی زنده‌ی چیبی نرگس ==================== -->
+    <div id="startOverlay" class="fixed inset-0 z-30 flex items-center justify-center p-4 bg-[#070d1d]/68 backdrop-blur-[4px]">
+        <div class="story-card rounded-[2rem] p-5 sm:p-7 w-full max-w-sm text-center pop-in max-h-[94dvh] overflow-y-auto thin-scroll">
+            <!-- نشان ۲۸ آذر و ۱۹ سالگی -->
+            <div class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#f8da84]/12 border border-[#f8da84]/40 text-[11px] font-extrabold text-[#f8da84] mb-3.5">
+                <span>۲۸ آذر</span>
+                <span class="opacity-50">•</span>
+                <span>ویژه‌ی ۱۹ سالگی نرگس</span>
+            </div>
+
+            <!-- پرتره‌ی زنده و متحرکِ نرگس -->
+            <div class="relative w-36 h-36 mx-auto mb-4 rounded-full p-1 bg-gradient-to-b from-[#f8da84]/85 via-[#f4a7c1]/55 to-[#2c3e66]/80 shadow-[0_14px_38px_rgba(0,0,0,0.52)]">
+                <!-- تاج کوچک طلایی بالای قاب -->
+                <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 w-8 h-6 flex items-center justify-center drop-shadow">
+                    <svg viewBox="0 0 36 24" class="w-8 h-6" fill="none">
+                        <path d="M4 20L2 7L11 13L18 3L25 13L34 7L32 20H4Z" fill="#f8da84" stroke="#9b6616" stroke-width="1.6" stroke-linejoin="round"/>
+                        <circle cx="18" cy="3" r="2" fill="#fffbeb"/>
+                        <circle cx="2" cy="7" r="1.7" fill="#f9a8d4"/>
+                        <circle cx="34" cy="7" r="1.7" fill="#f9a8d4"/>
+                    </svg>
+                </div>
+                <div class="w-full h-full rounded-full overflow-hidden bg-gradient-to-b from-[#172546] to-[#0d162c]">
+                    <canvas id="portraitCanvas" class="w-full h-full block"></canvas>
+                </div>
+                <span class="absolute -bottom-2 left-1/2 -translate-x-1/2 px-3.5 py-0.5 rounded-full bg-[#17223b] border border-[#f6d992]/65 text-[11px] font-extrabold text-[#f8da84] whitespace-nowrap shadow">
+                    نرگس • ۱۹ ساله 🎂
+                </span>
+            </div>
+
+            <h1 class="text-2xl sm:text-[1.7rem] font-black text-[#fff4d2] tracking-tight mb-1.5">
+                پرشِ نرگس تا بی‌نهایت
+            </h1>
+
+            <p class="text-xs sm:text-sm text-[#cbd5e1] leading-relaxed mb-4 px-1">
+                از جشنِ <span class="text-[#f8da84] font-bold">۱۹ سالگیت</span> بپر بالا، از <span class="text-[#f9a8d4] font-bold">۱۰ آسمونِ جادویی</span> رد شو و تا بی‌نهایت رکورد بزن!
+            </p>
+
+            <!-- ۳ نکته‌ی کوتاه و کاربردی -->
+            <div class="grid grid-cols-3 gap-2 mb-5 text-[10px] sm:text-[11px]">
+                <div class="rounded-2xl bg-[#0b1326]/85 border border-white/8 p-2.5">
+                    <div class="font-extrabold text-[#f8da84] mb-0.5">سکه‌ی ۱۹</div>
+                    <div class="text-[#94a3b8] leading-snug">۱۹۰ امتیازِ ویژه</div>
+                </div>
+                <div class="rounded-2xl bg-[#0b1326]/85 border border-white/8 p-2.5">
+                    <div class="font-extrabold text-[#fdba74] mb-0.5">فانوس و نرگس</div>
+                    <div class="text-[#94a3b8] leading-snug">پرواز و پرشِ بلند</div>
+                </div>
+                <div class="rounded-2xl bg-[#0b1326]/85 border border-white/8 p-2.5">
+                    <div class="font-extrabold text-[#c4b5fd] mb-0.5">ابرِ خطرناک</div>
+                    <div class="text-[#94a3b8] leading-snug">بپر رو سرش بترکونش</div>
+                </div>
+            </div>
+
+            <button id="startBtn" type="button" class="w-full py-3.5 px-6 rounded-2xl btn-gold font-black text-base cursor-pointer mb-2.5">
+                شروعِ صعودِ ۱۹ سالگی
+            </button>
+
+            <div class="flex items-center justify-between text-[11px] text-[#94a3b8] px-1 pt-1">
+                <span id="menuBestText">بهترین رکورد: ۰ متر</span>
+                <span>تا ابد برای نرگس، از علی</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== ۲. صفحه‌ی توقف موقت (Pause) ==================== -->
+    <div id="pauseOverlay" class="hidden fixed inset-0 z-30 items-center justify-center p-4 bg-[#070d1d]/76 backdrop-blur-[5px]">
+        <div class="story-card rounded-[2rem] p-6 w-full max-w-xs text-center pop-in">
+            <h2 class="text-xl font-black text-[#fff4d2] mb-1.5">بازی متوقف شد</h2>
+            <p class="text-xs text-[#94a3b8] mb-5">یه نفس بکش و هر وقت آماده بودی بپر بالا</p>
+            <div class="space-y-2.5">
+                <button id="resumeBtn" type="button" class="w-full py-3 rounded-2xl btn-gold font-black text-sm cursor-pointer">
+                    ادامه‌ی صعود
+                </button>
+                <button id="restartFromPauseBtn" type="button" class="w-full py-2.5 rounded-2xl btn-ghost font-bold text-xs cursor-pointer">
+                    شروع از اول
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== ۳. صفحه‌ی پایانِ دور (Game Over با رکورد و کل‌کل) ==================== -->
+    <div id="gameOverOverlay" class="hidden fixed inset-0 z-30 items-center justify-center p-4 bg-[#070d1d]/82 backdrop-blur-[6px]">
+        <div class="story-card rounded-[2rem] p-5 sm:p-6 w-full max-w-sm text-center pop-in max-h-[94dvh] overflow-y-auto thin-scroll">
+            <div class="flex items-center justify-center gap-2 mb-2">
+                <span class="inline-block px-3 py-0.5 rounded-full bg-white/5 border border-[#f8da84]/30 text-[#cbd5e1] text-[10px] font-bold">
+                    ۲۸ آذر • ۱۹ سالگی
+                </span>
+                <span id="newRecordBadge" class="hidden inline-block px-3 py-0.5 rounded-full bg-[#f8da84]/20 border border-[#f8da84]/60 text-[#f8da84] text-[10px] font-extrabold">
+                    رکوردِ جدید!
+                </span>
+            </div>
+
+            <h2 id="overTitle" class="text-xl sm:text-2xl font-black text-[#fff4d2] mb-1">
+                تا بالای ابرا رفتی!
+            </h2>
+            <p id="overSub" class="text-xs text-[#cbd5e1] leading-relaxed mb-4"></p>
+
+            <!-- کارت آمار دورِ فعلی -->
+            <div class="grid grid-cols-3 gap-2 rounded-2xl bg-[#0a1122]/90 border border-white/8 p-3 mb-4">
+                <div>
+                    <div class="text-[10px] text-[#94a3b8]">ارتفاع</div>
+                    <div id="overMeters" class="text-base font-black text-[#f8da84] tabular-nums">۰م</div>
+                </div>
+                <div class="border-x border-white/10">
+                    <div class="text-[10px] text-[#94a3b8]">امتیاز کل</div>
+                    <div id="overScore" class="text-base font-black text-[#f9a8d4] tabular-nums">۰</div>
+                </div>
+                <div>
+                    <div class="text-[10px] text-[#94a3b8]">بهترین رکورد</div>
+                    <div id="overBest" class="text-base font-black text-[#7dd3fc] tabular-nums">۰م</div>
+                </div>
+            </div>
+
+            <!-- نوار پیشرفت تا آسمونِ بعدی -->
+            <div id="nextBiomeBox" class="rounded-2xl bg-[#0a1122]/85 border border-white/8 p-3 mb-4 text-right">
+                <div class="flex items-center justify-between text-[11px] font-bold mb-1.5 gap-2">
+                    <span id="nextBiomeLabel" class="text-[#fde8ec] truncate">تا آسمونِ بعدی</span>
+                    <span id="nextBiomePct" class="text-[#f8da84] tabular-nums shrink-0">۰٪</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-[#15203b] overflow-hidden">
+                    <div id="nextBiomeBar" class="h-full rounded-full bg-gradient-to-l from-[#f8da84] to-[#f48fb1] transition-all duration-300" style="width: 0%;"></div>
+                </div>
+            </div>
+
+            <p id="copyToast" class="text-xs font-bold text-emerald-300 h-4 mb-2 opacity-0 transition-opacity"></p>
+
+            <div class="space-y-2.5">
+                <button id="retryBtn" type="button" class="w-full py-3.5 rounded-2xl btn-gold font-black text-sm sm:text-base cursor-pointer">
+                    یه دورِ دیگه
+                </button>
+                <button id="copyRecordBtn" type="button" class="w-full py-2.5 rounded-2xl btn-ghost font-bold text-xs cursor-pointer">
+                    کپی رکوردم برای کل‌کل با علی
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /* =========================================================================
+           تنظیمات اصلی بازی (CONFIG)
+           فیزیکِ استاندارد و نرمِ Doodle Jump + چالش واقعی + ۱۰ آسمون + ۳۶ پیام
+           ========================================================================= */
+        const CONFIG = {
+            pxPerMeter: 7,            // هر ۷ پیکسل صعود = ۱ متر
+            gravity: 1220,            // جاذبه‌ی استاندارد و روان (قوسِ پرش نرم و طبیعی، نه زیادی تیز)
+            jumpVel: -678,            // حداکثر ارتفاع پرش ≈ ۱۸۸ پیکسل، زمانِ پرواز ≈ ۱.۱۱ ثانیه
+            springVel: -1085,
+            stompVel: -820,
+            jetpackSpeed: -940,
+            jetpackDuration: 1.95,
+            maxColW: 480,
+            storageKey: 'narges_19_infinite_jump_v4',
+
+            biomes: [
+                {
+                    minMeters: 0,
+                    name: 'دشتِ شبانه‌ی نرگس',
+                    sub: 'جشنِ ۱۹ سالگی، گل‌های نرگس و کرم‌های شب‌تاب',
+                    top: [10, 18, 39],
+                    mid: [18, 31, 63],
+                    bot: [29, 45, 82],
+                    accent: '#f8da84'
+                },
+                {
+                    minMeters: 350,
+                    name: 'گرگ‌ومیشِ ارغوانی',
+                    sub: 'ابرهای نرمِ بنفش و یاسیِ شب',
+                    top: [24, 17, 54],
+                    mid: [48, 28, 86],
+                    bot: [79, 41, 108],
+                    accent: '#f4a7c1'
+                },
+                {
+                    minMeters: 700,
+                    name: 'شفقِ قطبیِ زمردی',
+                    sub: 'نوارهای مواجِ سبز، فیروزه‌ای و بنفش',
+                    top: [7, 24, 38],
+                    mid: [12, 52, 66],
+                    bot: [26, 36, 74],
+                    accent: '#5eead4'
+                },
+                {
+                    minMeters: 1050,
+                    name: 'بارشِ شهاب‌سنگ',
+                    sub: 'شهاب‌بارونِ پیاپیِ طلایی و صورتی',
+                    top: [13, 14, 42],
+                    mid: [30, 24, 72],
+                    bot: [56, 31, 86],
+                    accent: '#fde047'
+                },
+                {
+                    minMeters: 1450,
+                    name: 'ابرهای مهتابیِ طلایی',
+                    sub: 'هاله‌ی بزرگِ ماه و ابرهای گرمِ طلایی',
+                    top: [19, 21, 46],
+                    mid: [45, 39, 72],
+                    bot: [88, 66, 86],
+                    accent: '#fcd34d'
+                },
+                {
+                    minMeters: 1900,
+                    name: 'کهکشانِ ۱۹',
+                    sub: 'نوارِ کهکشانِ راه شیری و صورتِ فلکیِ عدد ۱۹',
+                    top: [8, 10, 30],
+                    mid: [21, 18, 58],
+                    bot: [38, 27, 84],
+                    accent: '#fef08a'
+                },
+                {
+                    minMeters: 2400,
+                    name: 'سحابیِ رزگلد',
+                    sub: 'هاله‌های صورتی، طلایی و ارغوانیِ سحابی',
+                    top: [29, 13, 38],
+                    mid: [68, 26, 62],
+                    bot: [110, 52, 82],
+                    accent: '#f9a8d4'
+                },
+                {
+                    minMeters: 3000,
+                    name: 'حلقه‌ی زحل و سیاره‌ها',
+                    sub: 'سیاره‌ی حلقه‌دارِ پاستلی و قمرِ کوچکش',
+                    top: [9, 14, 34],
+                    mid: [20, 30, 64],
+                    bot: [42, 47, 88],
+                    accent: '#bae6fd'
+                },
+                {
+                    minMeters: 3700,
+                    name: 'طلوعِ صورتیِ فضا',
+                    sub: 'درخششِ گرمِ طلوع از افقِ کهکشان',
+                    top: [28, 16, 48],
+                    mid: [82, 39, 74],
+                    bot: [148, 86, 102],
+                    accent: '#fda4af'
+                },
+                {
+                    minMeters: 4500,
+                    name: 'آسمونِ بی‌نهایتِ ما',
+                    sub: 'ترکیبِ کهکشان، شفق و سیاره‌ها تا ابد',
+                    top: [7, 11, 29],
+                    mid: [22, 24, 62],
+                    bot: [48, 30, 82],
+                    accent: '#fde68a'
+                }
+            ],
+
+            fireworkMessages: [
+                'علی عاشقته نرگس',
+                'دورت بگردم نرگسِ من',
+                'قربونِ چشمای قشنگت برم',
+                'فدای اون خنده‌هات شم',
+                'همه‌کسِ منی نرگسم',
+                'قربونِ اون دلِ مهربونت',
+                'تولدت مبارک دختر من',
+                'خوش شانس ترین پسر دنیام',
+                'دلم برات ضعف می‌ره نرگسم',
+                'قشنگ‌ترین اتفاقِ زندگیمی',
+                'فدای اون ذوق کردنات شم',
+                'میمیرم برات نرگسِ قشنگم',
+                'یکی‌یدونه‌ی قلبِ علی',
+                'بهترین روز تقویم: ۲۸ آذر',
+                'بیا بغلللللل',
+                'تا ابد پشتتم، خیالت راحت',
+                'ماه هم به قشنگیِ تو حسودیش می‌شه',
+                'تو دل بروی علی',
+                'قربونِ قد و بالات برم',
+                'عطر نرگسمی',
+                'نفس علی ای',
+                'آرومِ جونمی تو دختر',
+                'از ۴ مهر همه‌چیم قشنگ‌تر شد',
+                'الهی همیشه لبخند رو لبت باشه',
+                'هیچ‌کی مثلِ تو به دلم ننشسته',
+                'قربون اون قهر کردنای نازت برم',
+                'فقط خودِ «نرگس سیفی» برام کافیه',
+                'فکر آخر شبم تویی',
+                'دلتنگتم، ولی خیلی نزدیکمی',
+                'ماشالا چه خوب پیش میری😔😂',
+                'نوزده‌سالگیت پر از خنده و آرامش',
+                'زیرِ همین آسمون، تا ابد مالِ منی',
+                'خدا تورو فقط واسه دلِ من آفرید',
+                'قربونِ اون صدای قشنگت',
+                'همه ی دنیام توی یه کلمه خلاصه شده: نرگس',
+                'بی حساب کتاب دوست دارم'
+            ],
+
+            fwPalettes: [
+                ['#fde047', '#fff7cc', '#fbbf24'],
+                ['#f9a8d4', '#fce7f3', '#f472b6'],
+                ['#7dd3fc', '#e0f2fe', '#38bdf8'],
+                ['#c4b5fd', '#ede9fe', '#a78bfa'],
+                ['#fdba74', '#ffedd5', '#fb923c'],
+                ['#6ee7b7', '#d1fae5', '#34d399']
+            ]
+        };
+
+        /* =========================================================================
+           توابع کمکی عمومی و منحنی‌های محو شدنِ نرم
+           ========================================================================= */
+        const faDigits = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
+        function toFa(n) {
+            return String(Math.floor(n)).replace(/\d/g, d => faDigits[Number(d)]);
+        }
+        function clamp(v, min, max) {
+            return Math.max(min, Math.min(max, v));
+        }
+        function lerp(a, b, t) {
+            return a + (b - a) * t;
+        }
+        function smoothstep(edge0, edge1, x) {
+            const t = clamp((x - edge0) / (edge1 - edge0), 0, 1);
+            return t * t * (3 - 2 * t);
+        }
+        function rangeWeight(v, inStart, inEnd, outStart = null, outEnd = null) {
+            const up = smoothstep(inStart, inEnd, v);
+            if (outStart === null || outEnd === null) return up;
+            const down = 1 - smoothstep(outStart, outEnd, v);
+            return up * down;
+        }
+        function lerpRGB(c1, c2, t) {
+            const r = Math.round(lerp(c1[0], c2[0], t));
+            const g = Math.round(lerp(c1[1], c2[1], t));
+            const b = Math.round(lerp(c1[2], c2[2], t));
+            return `rgb(${r},${g},${b})`;
+        }
+
+        function roundRectPath(ctx, x, y, w, h, r) {
+            const rad = Math.min(r, w / 2, h / 2);
+            ctx.beginPath();
+            ctx.moveTo(x + rad, y);
+            ctx.arcTo(x + w, y, x + w, y + h, rad);
+            ctx.arcTo(x + w, y + h, x, y + h, rad);
+            ctx.arcTo(x, y + h, x, y, rad);
+            ctx.arcTo(x, y, x + w, y, rad);
+            ctx.closePath();
+        }
+
+        /* =========================================================================
+           موتور صدای سبک و اختصاصی (Web Audio API — بدون نیاز به فایل خارجی)
+           ========================================================================= */
+        class SoundEngine {
+            constructor() {
+                this.ctx = null;
+                this.muted = false;
+            }
+            unlock() {
+                if (!this.ctx) {
+                    const AC = window.AudioContext || window.webkitAudioContext;
+                    if (AC) this.ctx = new AC();
+                }
+                if (this.ctx && this.ctx.state === 'suspended') {
+                    this.ctx.resume().catch(() => {});
+                }
+            }
+            tone(freq, dur, type = 'sine', vol = 0.08, slideTo = null, delay = 0) {
+                if (this.muted || !this.ctx) return;
+                const now = this.ctx.currentTime + delay;
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, now);
+                if (slideTo) {
+                    osc.frequency.exponentialRampToValueAtTime(slideTo, now + dur);
+                }
+                gain.gain.setValueAtTime(0.0001, now);
+                gain.gain.linearRampToValueAtTime(vol, now + 0.015);
+                gain.gain.exponentialRampToValueAtTime(0.0005, now + dur);
+                osc.connect(gain);
+                gain.connect(this.ctx.destination);
+                osc.start(now);
+                osc.stop(now + dur + 0.02);
+            }
+            bounce() {
+                this.tone(360, 0.12, 'sine', 0.075, 560);
+            }
+            spring() {
+                this.tone(440, 0.16, 'triangle', 0.09, 880);
+                this.tone(660, 0.22, 'sine', 0.07, 1180, 0.05);
+            }
+            stomp() {
+                this.tone(240, 0.1, 'triangle', 0.09, 120);
+                this.tone(520, 0.16, 'sine', 0.08, 780, 0.04);
+            }
+            star() {
+                this.tone(880, 0.12, 'sine', 0.06, 1320);
+                this.tone(1174, 0.16, 'triangle', 0.045, 1568, 0.04);
+            }
+            coin19() {
+                this.tone(784, 0.14, 'triangle', 0.075, 1046, 0);
+                this.tone(1046, 0.18, 'sine', 0.07, 1568, 0.06);
+                this.tone(1318, 0.22, 'triangle', 0.055, 1760, 0.12);
+            }
+            shield() {
+                this.tone(523, 0.16, 'sine', 0.07, 659);
+                this.tone(659, 0.22, 'sine', 0.07, 1046, 0.07);
+            }
+            shieldBreak() {
+                this.tone(620, 0.2, 'sawtooth', 0.045, 220);
+            }
+            jetpack() {
+                this.tone(260, 0.28, 'triangle', 0.075, 760);
+                this.tone(520, 0.34, 'sine', 0.06, 1040, 0.06);
+            }
+            firework() {
+                this.tone(587, 0.18, 'sine', 0.055, 880);
+                this.tone(880, 0.24, 'triangle', 0.045, 1318, 0.07);
+                this.tone(1174, 0.28, 'sine', 0.04, 1568, 0.14);
+            }
+            newRecord() {
+                [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+                    this.tone(f, 0.22, 'triangle', 0.07, null, i * 0.075);
+                });
+            }
+            gameOver() {
+                this.tone(420, 0.18, 'sine', 0.07, 300, 0);
+                this.tone(300, 0.26, 'sine', 0.065, 180, 0.14);
+            }
+        }
+        const sfx = new SoundEngine();
+
+        /* =========================================================================
+           ارجاعات DOM و بوم‌ها
+           ========================================================================= */
+        const canvas = document.getElementById('gameCanvas');
+        const ctx = canvas.getContext('2d');
+        const portraitCanvas = document.getElementById('portraitCanvas');
+        const pCtx = portraitCanvas.getContext('2d');
+        const fwTextLayer = document.getElementById('fireworkTextLayer');
+
+        const hudLayer = document.getElementById('hudLayer');
+        const hudMeters = document.getElementById('hudMeters');
+        const hudBiome = document.getElementById('hudBiome');
+        const hudScore = document.getElementById('hudScore');
+        const hudShieldBadge = document.getElementById('hudShieldBadge');
+        const skyToast = document.getElementById('skyToast');
+        const skyToastTitle = document.getElementById('skyToastTitle');
+        const skyToastSub = document.getElementById('skyToastSub');
+        const controlTip = document.getElementById('controlTip');
+
+        const startOverlay = document.getElementById('startOverlay');
+        const pauseOverlay = document.getElementById('pauseOverlay');
+        const gameOverOverlay = document.getElementById('gameOverOverlay');
+        const menuBestText = document.getElementById('menuBestText');
+
+        const newRecordBadge = document.getElementById('newRecordBadge');
+        const overTitle = document.getElementById('overTitle');
+        const overSub = document.getElementById('overSub');
+        const overMeters = document.getElementById('overMeters');
+        const overScore = document.getElementById('overScore');
+        const overBest = document.getElementById('overBest');
+        const nextBiomeLabel = document.getElementById('nextBiomeLabel');
+        const nextBiomePct = document.getElementById('nextBiomePct');
+        const nextBiomeBar = document.getElementById('nextBiomeBar');
+        const copyToast = document.getElementById('copyToast');
+
+        const startBtn = document.getElementById('startBtn');
+        const pauseBtn = document.getElementById('pauseBtn');
+        const resumeBtn = document.getElementById('resumeBtn');
+        const restartFromPauseBtn = document.getElementById('restartFromPauseBtn');
+        const retryBtn = document.getElementById('retryBtn');
+        const copyRecordBtn = document.getElementById('copyRecordBtn');
+        const muteBtn = document.getElementById('muteBtn');
+        const soundOnIcon = document.getElementById('soundOnIcon');
+        const soundOffIcon = document.getElementById('soundOffIcon');
+
+        /* =========================================================================
+           ابعاد صفحه و ستون بازی (تطبیق کامل روی گوشی و دسکتاپ)
+           ========================================================================= */
+        let viewW = window.innerWidth;
+        let viewH = window.innerHeight;
+        let colW = Math.min(viewW, CONFIG.maxColW);
+        let colX = (viewW - colW) / 2;
+
+        function resizeAll() {
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            viewW = window.innerWidth;
+            viewH = window.innerHeight;
+            colW = Math.min(viewW, CONFIG.maxColW);
+            colX = (viewW - colW) / 2;
+
+            canvas.width = Math.round(viewW * dpr);
+            canvas.height = Math.round(viewH * dpr);
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+            const pSize = 140;
+            portraitCanvas.width = Math.round(pSize * dpr);
+            portraitCanvas.height = Math.round(pSize * dpr);
+            pCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+            initStarfield();
+        }
+
+        /* =========================================================================
+           ستاره‌ها، کرم‌های شب‌تاب و شهاب‌سنگ‌های پس‌زمینه
+           ========================================================================= */
+        let bgStars = [];
+        let fireflies = [];
+        let shootingStars = [];
+
+        function initStarfield() {
+            bgStars = [];
+            const count = viewW < 640 ? 85 : 130;
+            for (let i = 0; i < count; i++) {
+                bgStars.push({
+                    x: Math.random() * viewW,
+                    y: Math.random() * viewH,
+                    r: Math.random() * 1.6 + 0.45,
+                    depth: Math.random() * 0.25 + 0.04,
+                    phase: Math.random() * Math.PI * 2,
+                    speed: Math.random() * 2.2 + 0.8,
+                    tint: Math.random() > 0.72 ? '#fef08a' : (Math.random() > 0.5 ? '#f9a8d4' : '#ffffff')
+                });
+            }
+
+            fireflies = [];
+            for (let i = 0; i < 18; i++) {
+                fireflies.push({
+                    x: Math.random() * viewW,
+                    y: Math.random() * 260,
+                    phase: Math.random() * Math.PI * 2,
+                    speed: Math.random() * 1.4 + 0.6,
+                    r: Math.random() * 2.2 + 1.2
+                });
+            }
+        }
+
+        /* =========================================================================
+           سیستم شفل بدون تکرار برای ۳۶ جمله‌ی قربون‌صدقه
+           ========================================================================= */
+        let fwBag = [];
+        function refillFwBag() {
+            fwBag = CONFIG.fireworkMessages.slice();
+            for (let i = fwBag.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                const tmp = fwBag[i];
+                fwBag[i] = fwBag[j];
+                fwBag[j] = tmp;
+            }
+        }
+
+        function pickNextFireworkMessage() {
+            if (fwBag.length === 0) refillFwBag();
+            return fwBag.pop();
+        }
+
+        /* =========================================================================
+           ذخیره‌سازی رکورد در گوشی
+           ========================================================================= */
+        function loadBestRecord() {
+            try {
+                const raw = localStorage.getItem(CONFIG.storageKey);
+                if (!raw) return { bestMeters: 0, bestScore: 0 };
+                const data = JSON.parse(raw);
+                return {
+                    bestMeters: Number(data.bestMeters) || 0,
+                    bestScore: Number(data.bestScore) || 0
+                };
+            } catch (e) {
+                return { bestMeters: 0, bestScore: 0 };
+            }
+        }
+
+        function saveBestRecord(bestMeters, bestScore) {
+            try {
+                localStorage.setItem(CONFIG.storageKey, JSON.stringify({ bestMeters, bestScore }));
+            } catch (e) {
+                // حالت خصوصی مرورگر
+            }
+        }
+
+        /* =========================================================================
+           وضعیت اصلی بازی (State)
+           ========================================================================= */
+        const saved = loadBestRecord();
+        const G = {
+            mode: 'menu', // 'menu' | 'playing' | 'paused' | 'over'
+            time: 0,
+            cameraY: 0,
+            baseGroundY: 0,
+            maxMeters: 0,
+            smoothMeters: 0,
+            bestMeters: saved.bestMeters,
+            bestScore: saved.bestScore,
+            prevBestMeters: saved.bestMeters,
+            newRecordTriggered: false,
+            bonusScore: 0,
+            biomeIdx: 0,
+            highestPlatY: 0,
+            lastSolidPlatY: 0,
+            lastRowType: 'normal',
+            shake: 0,
+            tipHidden: false,
+
+            firstFwDone: false,
+            milestone1900Done: false,
+            fwTimer: 5.5,
+
+            platforms: [],
+            pickups: [],
+            enemies: [],
+            particles: [],
+            fireworks: [],
+            floatingTexts: [],
+            fwDomItems: [],
+
+            player: {
+                x: 0,
+                y: 0,
+                vx: 0,
+                vy: 0,
+                facing: 1,
+                radius: 21,
+                hasShield: false,
+                jetpackTimer: 0,
+                squash: 0,
+                mood: 'normal', // 'normal' | 'happy' | 'wow' | 'falling'
+                moodTimer: 0,
+                blinkTimer: 2.4,
+                blinkDur: 0
+            },
+
+            input: {
+                left: false,
+                right: false,
+                pointerActive: false,
+                pointerTargetX: 0
+            }
+        };
+
+        /* =========================================================================
+           رسم کاراکترِ چیبیِ اختصاصی و نازِ نرگس (با گل نرگس و تاجِ ریزِ تولد)
+           ========================================================================= */
+        function drawChibiNarges(c, x, y, opts = {}) {
+            const scale = opts.scale || 1;
+            const facing = opts.facing || 1;
+            const t = opts.time || 0;
+            const vy = opts.vy || 0;
+            const squash = opts.squash || 0;
+            const mood = opts.mood || 'normal';
+            const blinking = !!opts.blinking;
+            const hasShield = !!opts.hasShield;
+            const jetpack = !!opts.jetpack;
+            const portrait = !!opts.portrait;
+            const showCrown = !!opts.showCrown;
+
+            c.save();
+            c.translate(x, y);
+
+            // کج شدن نرم موقع حرکت افقی
+            const tilt = clamp((opts.vx || 0) * 0.00035, -0.16, 0.16);
+            c.rotate(tilt);
+
+            // افکت کش‌آمدن پرش و نشستن نرم
+            let sx = 1 + squash * 0.15;
+            let sy = 1 - squash * 0.13;
+            if (!portrait && Math.abs(vy) > 360) {
+                sx *= 0.95;
+                sy *= 1.06;
+            }
+            c.scale(scale * sx, scale * sy);
+
+            // ۱. شعله‌ی فانوسِ جت‌پک پشت سرش
+            if (jetpack) {
+                const flick = Math.sin(t * 40) * 4;
+                c.save();
+                c.translate(0, 14);
+                const flameGrad = c.createLinearGradient(0, 8, 0, 44 + flick);
+                flameGrad.addColorStop(0, '#fffbeb');
+                flameGrad.addColorStop(0.4, '#fbbf24');
+                flameGrad.addColorStop(0.8, '#f97316');
+                flameGrad.addColorStop(1, 'rgba(244, 63, 94, 0)');
+                c.fillStyle = flameGrad;
+                c.beginPath();
+                c.moveTo(-10, 8);
+                c.quadraticCurveTo(0, 46 + flick, 10, 8);
+                c.closePath();
+                c.fill();
+                c.restore();
+            }
+
+            // ۲. لایه‌ی پشتِ موهای بلند و قهوه‌ای بلوطی (مواج در باد)
+            const hairWave = Math.sin(t * (jetpack ? 16 : 4.2)) * (jetpack ? 4.5 : 2.2);
+            c.save();
+            const hairBackGrad = c.createLinearGradient(0, -32, 0, 32);
+            hairBackGrad.addColorStop(0, '#4a2e20');
+            hairBackGrad.addColorStop(0.6, '#5c3a28');
+            hairBackGrad.addColorStop(1, '#3b2217');
+            c.fillStyle = hairBackGrad;
+            c.strokeStyle = '#26140c';
+            c.lineWidth = 2;
+
+            c.beginPath();
+            c.moveTo(-22, -16);
+            c.bezierCurveTo(-29, 2, -28 + hairWave, 20, -20 + hairWave * 0.8, 30);
+            c.quadraticCurveTo(-8, 35, 0, 31);
+            c.quadraticCurveTo(8, 35, 20 - hairWave * 0.8, 30);
+            c.bezierCurveTo(28 - hairWave, 20, 29, 2, 22, -16);
+            c.quadraticCurveTo(0, -36, -22, -16);
+            c.closePath();
+            c.fill();
+            c.stroke();
+            c.restore();
+
+            // ۳. پاهای کوچولوی در حال پریدن (در حالت پرتره رسم نمی‌شه)
+            if (!portrait) {
+                const legSwing = vy < 0 ? 4 : -2;
+                c.fillStyle = '#3c2520';
+                c.strokeStyle = '#241411';
+                c.lineWidth = 1.6;
+                c.beginPath();
+                c.ellipse(-7, 25 + legSwing * 0.3, 5.2, 4.2, -0.2, 0, Math.PI * 2);
+                c.fill();
+                c.stroke();
+                c.beginPath();
+                c.ellipse(7, 25 - legSwing * 0.3, 5.2, 4.2, 0.2, 0, Math.PI * 2);
+                c.fill();
+                c.stroke();
+            }
+
+            // ۴. بدن و بلوز صورتی پاستلیِ ناز
+            c.save();
+            const topGrad = c.createLinearGradient(0, 6, 0, 26);
+            topGrad.addColorStop(0, '#fbcfe8');
+            topGrad.addColorStop(1, '#f48fb1');
+            c.fillStyle = topGrad;
+            c.strokeStyle = '#4a2335';
+            c.lineWidth = 1.8;
+
+            c.beginPath();
+            c.moveTo(-13, 10);
+            c.quadraticCurveTo(-16, 22, -12, 25);
+            c.quadraticCurveTo(0, 28, 12, 25);
+            c.quadraticCurveTo(16, 22, 13, 10);
+            c.closePath();
+            c.fill();
+            c.stroke();
+
+            // دو تا دکمه‌ی مرواریدی ریز وسط بلوز
+            c.fillStyle = '#fff7fa';
+            c.beginPath();
+            c.arc(0, 17, 1.5, 0, Math.PI * 2);
+            c.arc(0, 22, 1.5, 0, Math.PI * 2);
+            c.fill();
+
+            // دست‌های کوچولو (بالا رفتن موقع خوشحالی/پرواز)
+            const armLift = (vy < -320 || mood === 'happy' || jetpack) ? -7 : 1;
+            c.fillStyle = '#fbcfe8';
+            c.beginPath();
+            c.ellipse(-14, 15 + armLift * 0.5, 4.2, 6.2, 0.45, 0, Math.PI * 2);
+            c.fill();
+            c.stroke();
+            c.beginPath();
+            c.ellipse(14, 15 + armLift * 0.5, 4.2, 6.2, -0.45, 0, Math.PI * 2);
+            c.fill();
+            c.stroke();
+            c.restore();
+
+            // ۵. شال‌گردن بافتنیِ کرم با دنباله‌ی رقصان در باد
+            c.save();
+            const scarfWave = Math.sin(t * (jetpack ? 18 : 5.2)) * 3.5;
+            c.fillStyle = '#f5ead6';
+            c.strokeStyle = '#735b43';
+            c.lineWidth = 1.6;
+            c.beginPath();
+            c.moveTo(facing > 0 ? -11 : 11, 11);
+            c.quadraticCurveTo(facing > 0 ? -20 : 20, 17 + scarfWave * 0.4, facing > 0 ? -17 : 17, 26 + scarfWave * 0.5);
+            c.lineTo(facing > 0 ? -9 : 9, 25 + scarfWave * 0.3);
+            c.quadraticCurveTo(facing > 0 ? -12 : 12, 17, facing > 0 ? -6 : 6, 12);
+            c.closePath();
+            c.fill();
+            c.stroke();
+
+            // دور گردن شال
+            roundRectPath(c, -14.5, 6.5, 29, 8.5, 4.2);
+            c.fillStyle = '#faf1e1';
+            c.fill();
+            c.stroke();
+
+            // خطوط بافت عمودی ریز روی شال
+            c.strokeStyle = 'rgba(138, 107, 78, 0.42)';
+            c.lineWidth = 1.1;
+            for (let sxPos = -10; sxPos <= 10; sxPos += 4) {
+                c.beginPath();
+                c.moveTo(sxPos, 7.5);
+                c.lineTo(sxPos, 14);
+                c.stroke();
+            }
+            c.restore();
+
+            // ۶. سر و صورتِ لطیف و خوردنی
+            c.save();
+            const skinGrad = c.createRadialGradient(-3, -12, 4, 0, -6, 22);
+            skinGrad.addColorStop(0, '#fff1e8');
+            skinGrad.addColorStop(1, '#f8d7c6');
+            c.fillStyle = skinGrad;
+            c.strokeStyle = '#523025';
+            c.lineWidth = 1.8;
+
+            c.beginPath();
+            c.ellipse(0, -7.5, 19.5, 17.8, 0, 0, Math.PI * 2);
+            c.fill();
+            c.stroke();
+
+            // گوشواره‌ی طلاییِ ظریف
+            c.fillStyle = '#f8da84';
+            c.strokeStyle = '#9b6616';
+            c.lineWidth = 0.8;
+            c.beginPath();
+            c.ellipse(-19.5, -2.5, 1.8, 3.2, 0.15, 0, Math.PI * 2);
+            c.fill();
+            c.stroke();
+            c.beginPath();
+            c.ellipse(19.5, -2.5, 1.8, 3.2, -0.15, 0, Math.PI * 2);
+            c.fill();
+            c.stroke();
+
+            // گونه‌های هلویی با خط‌های خجالت
+            c.fillStyle = 'rgba(255, 133, 161, 0.42)';
+            c.beginPath();
+            c.ellipse(-11.5, -1.8, 4.6, 2.7, 0, 0, Math.PI * 2);
+            c.ellipse(11.5, -1.8, 4.6, 2.7, 0, 0, Math.PI * 2);
+            c.fill();
+
+            c.strokeStyle = 'rgba(236, 72, 118, 0.45)';
+            c.lineWidth = 0.9;
+            [-13, -10.5, 10.5, 13].forEach(bx => {
+                c.beginPath();
+                c.moveTo(bx, -0.8);
+                c.lineTo(bx + 1.2, -2.6);
+                c.stroke();
+            });
+
+            // چشم‌های درشت و براقِ انیمه‌ای (قهوه‌ای تیره با مژه و دو نقطه‌ی برق)
+            const eyeShift = facing * 0.9;
+            const drawEye = (ex) => {
+                if (blinking) {
+                    c.strokeStyle = '#3b2119';
+                    c.lineWidth = 2;
+                    c.lineCap = 'round';
+                    c.beginPath();
+                    c.arc(ex, -6.5, 4.2, 0.2, Math.PI - 0.2);
+                    c.stroke();
+                    return;
+                }
+                if (mood === 'happy' || jetpack) {
+                    c.strokeStyle = '#3b2119';
+                    c.lineWidth = 2.2;
+                    c.lineCap = 'round';
+                    c.beginPath();
+                    c.arc(ex, -5.2, 4.3, Math.PI + 0.25, -0.25);
+                    c.stroke();
+                    return;
+                }
+                c.fillStyle = '#ffffff';
+                c.beginPath();
+                c.ellipse(ex, -6.8, 4.7, 5.2, 0, 0, Math.PI * 2);
+                c.fill();
+
+                const irisGrad = c.createRadialGradient(ex + eyeShift * 0.5, -8, 1, ex + eyeShift * 0.5, -6.5, 5);
+                irisGrad.addColorStop(0, '#5a3626');
+                irisGrad.addColorStop(0.65, '#3b2116');
+                irisGrad.addColorStop(1, '#20100a');
+                c.fillStyle = irisGrad;
+                c.beginPath();
+                c.ellipse(ex + eyeShift * 0.6, -6.6, 3.8, 4.5, 0, 0, Math.PI * 2);
+                c.fill();
+
+                c.fillStyle = 'rgba(217, 155, 102, 0.52)';
+                c.beginPath();
+                c.ellipse(ex + eyeShift * 0.6, -3.9, 2.3, 1.3, 0, 0, Math.PI * 2);
+                c.fill();
+
+                c.fillStyle = '#ffffff';
+                c.beginPath();
+                c.arc(ex - 1.4 + eyeShift * 0.5, -8.5, 1.55, 0, Math.PI * 2);
+                c.arc(ex + 1.5 + eyeShift * 0.5, -5.0, 0.8, 0, Math.PI * 2);
+                c.fill();
+
+                c.strokeStyle = '#24120b';
+                c.lineWidth = 1.9;
+                c.lineCap = 'round';
+                c.beginPath();
+                c.arc(ex, -6.8, 4.8, Math.PI + 0.22, -0.22);
+                c.stroke();
+            };
+
+            drawEye(-7.8);
+            drawEye(7.8);
+
+            // دو تا خالِ ریز و امضای واقعیِ خودِ نرگس!
+            c.fillStyle = '#4e2e20';
+            c.beginPath();
+            c.arc(9.8, -0.7, 1.05, 0, Math.PI * 2);   // خالِ زیر چشم
+            c.arc(-5.6, 4.2, 0.9, 0, Math.PI * 2);    // خالِ ریزِ گوشه‌ی لب
+            c.fill();
+
+            // دهانِ بامزه بسته به حالت
+            c.strokeStyle = '#b84267';
+            c.lineWidth = 1.65;
+            c.lineCap = 'round';
+            if (mood === 'wow') {
+                c.fillStyle = '#f47299';
+                c.beginPath();
+                c.ellipse(0, 3.2, 2.8, 3.4, 0, 0, Math.PI * 2);
+                c.fill();
+                c.stroke();
+            } else if (mood === 'falling') {
+                c.beginPath();
+                c.arc(0, 5.2, 3.2, Math.PI + 0.4, -0.4);
+                c.stroke();
+            } else {
+                c.beginPath();
+                c.moveTo(-3.6, 2.2);
+                c.quadraticCurveTo(-1.8, 4.4, 0, 2.5);
+                c.quadraticCurveTo(1.8, 4.4, 3.6, 2.2);
+                c.stroke();
+            }
+            c.restore();
+
+            // ۷. چتری‌های لطیف و لایه‌ی جلوی مو + تلالؤ
+            c.save();
+            const bangsGrad = c.createLinearGradient(0, -28, 0, -4);
+            bangsGrad.addColorStop(0, '#44281b');
+            bangsGrad.addColorStop(0.55, '#64402d');
+            bangsGrad.addColorStop(1, '#4c2e1f');
+            c.fillStyle = bangsGrad;
+            c.strokeStyle = '#26140c';
+            c.lineWidth = 1.75;
+
+            c.beginPath();
+            c.moveTo(-20.5, -8);
+            c.bezierCurveTo(-21.5, -24, -10, -29.5, 0, -29.5);
+            c.bezierCurveTo(10, -29.5, 21.5, -24, 20.5, -8);
+            c.quadraticCurveTo(16, -15, 11, -10.5);
+            c.quadraticCurveTo(7, -17, 2.5, -11.5);
+            c.quadraticCurveTo(-1, -17.5, -5.5, -11);
+            c.quadraticCurveTo(-12, -16, -20.5, -8);
+            c.closePath();
+            c.fill();
+            c.stroke();
+
+            c.beginPath();
+            c.moveTo(-19, -11);
+            c.quadraticCurveTo(-22.5, 1, -17.5, 12);
+            c.quadraticCurveTo(-15, 2, -16, -9);
+            c.closePath();
+            c.fill();
+            c.stroke();
+
+            c.beginPath();
+            c.moveTo(19, -11);
+            c.quadraticCurveTo(22.5, 1, 17.5, 12);
+            c.quadraticCurveTo(15, 2, 16, -9);
+            c.closePath();
+            c.fill();
+            c.stroke();
+
+            c.strokeStyle = 'rgba(255, 229, 204, 0.36)';
+            c.lineWidth = 2.4;
+            c.lineCap = 'round';
+            c.beginPath();
+            c.arc(0, -14, 12, Math.PI + 0.65, -0.65);
+            c.stroke();
+
+            // تاجِ ریز و نازِ طلاییِ پرنسسِ تولد بالای سرش
+            if (showCrown) {
+                c.save();
+                c.translate(-2, -30.5);
+                c.rotate(-0.14);
+                c.fillStyle = '#f8da84';
+                c.strokeStyle = '#9b6616';
+                c.lineWidth = 1.1;
+                c.beginPath();
+                c.moveTo(-7, 2);
+                c.lineTo(-8.5, -5);
+                c.lineTo(-3.5, -1.5);
+                c.lineTo(0, -7.5);
+                c.lineTo(3.5, -1.5);
+                c.lineTo(8.5, -5);
+                c.lineTo(7, 2);
+                c.closePath();
+                c.fill();
+                c.stroke();
+
+                c.fillStyle = '#f472b6';
+                c.beginPath();
+                c.arc(0, -1.2, 1.4, 0, Math.PI * 2);
+                c.fill();
+                c.restore();
+            }
+
+            // گل نرگسِ کوچولوی کنار موهاش 🌼
+            drawMiniDaffodil(c, 13.5, -20.5, 6.2);
+            c.restore();
+
+            // ۸. حبابِ محافظِ ماه دورِ نرگس (در صورت فعال بودن سپر)
+            if (hasShield) {
+                const pulse = 1 + Math.sin(t * 5) * 0.035;
+                c.save();
+                c.scale(pulse, pulse);
+                const shGrad = c.createRadialGradient(-8, -12, 4, 0, -2, 34);
+                shGrad.addColorStop(0, 'rgba(186, 230, 253, 0.24)');
+                shGrad.addColorStop(0.75, 'rgba(56, 189, 248, 0.12)');
+                shGrad.addColorStop(1, 'rgba(125, 211, 252, 0.55)');
+                c.fillStyle = shGrad;
+                c.strokeStyle = 'rgba(186, 230, 253, 0.78)';
+                c.lineWidth = 2;
+                c.beginPath();
+                c.arc(0, -2, 33, 0, Math.PI * 2);
+                c.fill();
+                c.stroke();
+                c.restore();
+            }
+
+            c.restore();
+        }
+
+        function drawMiniDaffodil(c, x, y, r) {
+            c.save();
+            c.translate(x, y);
+            c.fillStyle = '#fffdf7';
+            c.strokeStyle = '#cbd5e1';
+            c.lineWidth = 0.6;
+            for (let i = 0; i < 6; i++) {
+                c.save();
+                c.rotate((Math.PI * 2 * i) / 6);
+                c.beginPath();
+                c.ellipse(0, -r * 0.62, r * 0.36, r * 0.6, 0, 0, Math.PI * 2);
+                c.fill();
+                c.stroke();
+                c.restore();
+            }
+            c.fillStyle = '#fbbf24';
+            c.strokeStyle = '#d97706';
+            c.lineWidth = 0.8;
+            c.beginPath();
+            c.arc(0, 0, r * 0.38, 0, Math.PI * 2);
+            c.fill();
+            c.stroke();
+            c.restore();
+        }
+
+        /* =========================================================================
+           کیک کوچولوی ۱۹ سالگی و ریسه‌ی جشن توی دشتِ شروع
+           ========================================================================= */
+        function drawMeadowBirthdayDecor(groundScreenY) {
+            // ۱. ریسه‌ی پرچم‌های پاستلیِ جشن بین دو سمتِ دشت
+            ctx.save();
+            const leftX = Math.max(8, colX + 10);
+            const rightX = Math.min(viewW - 8, colX + colW - 10);
+            const sagY = groundScreenY - 78;
+            ctx.strokeStyle = 'rgba(248, 218, 132, 0.35)';
+            ctx.lineWidth = 1.2;
+            ctx.beginPath();
+            ctx.moveTo(leftX, sagY - 22);
+            ctx.quadraticCurveTo((leftX + rightX) / 2, sagY + 26, rightX, sagY - 22);
+            ctx.stroke();
+
+            const flagColors = ['#f9a8d4', '#fde047', '#c4b5fd', '#7dd3fc', '#fdba74'];
+            const steps = 11;
+            for (let i = 1; i < steps; i++) {
+                const u = i / steps;
+                const fx = lerp(leftX, rightX, u);
+                const fy = (1 - u) * (1 - u) * (sagY - 22) + 2 * (1 - u) * u * (sagY + 26) + u * u * (sagY - 22);
+                ctx.fillStyle = flagColors[i % flagColors.length];
+                ctx.globalAlpha = 0.72;
+                ctx.beginPath();
+                ctx.moveTo(fx - 6, fy);
+                ctx.lineTo(fx + 6, fy);
+                ctx.lineTo(fx, fy + 11);
+                ctx.closePath();
+                ctx.fill();
+            }
+            ctx.globalAlpha = 1;
+
+            // ۲. کیک کوچولوی ۱۹ سالگی با شمعِ روشن کنارِ دشت
+            const cakeX = colX + colW * 0.82;
+            const cakeY = groundScreenY - 2;
+            ctx.save();
+            ctx.translate(cakeX, cakeY);
+
+            // بشقاب
+            ctx.fillStyle = '#f8da84';
+            ctx.beginPath();
+            ctx.ellipse(0, 4, 24, 5, 0, 0, Math.PI * 2);
+            ctx.fill();
+
+            // بدنه‌ی کیک صورتی پاستلی
+            roundRectPath(ctx, -18, -14, 36, 18, 5);
+            ctx.fillStyle = '#f48fb1';
+            ctx.strokeStyle = '#882d4f';
+            ctx.lineWidth = 1.2;
+            ctx.fill();
+            ctx.stroke();
+
+            // خامه‌ی سفید روی کیک
+            roundRectPath(ctx, -18, -15, 36, 7, 4);
+            ctx.fillStyle = '#fff7fa';
+            ctx.fill();
+
+            // عدد ۱۹ ریز روی کیک
+            ctx.fillStyle = '#882d4f';
+            ctx.font = '900 9px Vazirmatn, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('۱۹', 0, -1.5);
+
+            // شمع و شعله‌ی لرزان
+            ctx.fillStyle = '#fde047';
+            ctx.fillRect(-2, -25, 4, 10);
+            const flk = Math.sin(G.time * 14) * 1.1;
+            ctx.fillStyle = '#fb923c';
+            ctx.beginPath();
+            ctx.ellipse(flk * 0.3, -29, 3.2, 5.2, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = '#fffbeb';
+            ctx.beginPath();
+            ctx.ellipse(flk * 0.2, -28.5, 1.5, 2.8, 0, 0, Math.PI * 2);
+            ctx.fill();
+
+            // هاله‌ی گرم شمع
+            const cg = ctx.createRadialGradient(0, -28, 2, 0, -28, 24);
+            cg.addColorStop(0, 'rgba(253, 224, 71, 0.38)');
+            cg.addColorStop(1, 'rgba(253, 224, 71, 0)');
+            ctx.fillStyle = cg;
+            ctx.beginPath();
+            ctx.arc(0, -28, 24, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+
+            // ۳. دو تا بادکنک پاستلیِ کوچیکِ تولد سمت چپ دشت
+            const balX = colX + colW * 0.16;
+            const balY = groundScreenY - 46 + Math.sin(G.time * 2.2) * 4;
+            ctx.strokeStyle = 'rgba(255, 250, 235, 0.35)';
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(balX, balY + 12);
+            ctx.quadraticCurveTo(balX + 4, balY + 30, balX + 1, groundScreenY - 4);
+            ctx.moveTo(balX + 14, balY + 18);
+            ctx.quadraticCurveTo(balX + 10, balY + 32, balX + 1, groundScreenY - 4);
+            ctx.stroke();
+
+            ctx.fillStyle = 'rgba(249, 168, 212, 0.85)';
+            ctx.beginPath();
+            ctx.ellipse(balX, balY, 10, 12.5, -0.1, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = '#882d4f';
+            ctx.font = '900 9px Vazirmatn, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('۱۹', balX, balY + 3.2);
+
+            ctx.fillStyle = 'rgba(253, 224, 71, 0.82)';
+            ctx.beginPath();
+            ctx.ellipse(balX + 14, balY + 7, 8.5, 10.5, 0.12, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+        }
+
+        /* =========================================================================
+           ذرات، متن‌های شناور و فشفشه‌های عاشقانه‌ی آسمون
+           ========================================================================= */
+        function burst(x, y, color, count = 10, speed = 130) {
+            for (let i = 0; i < count; i++) {
+                const ang = Math.random() * Math.PI * 2;
+                const sp = (0.35 + Math.random() * 0.85) * speed;
+                G.particles.push({
+                    x, y,
+                    vx: Math.cos(ang) * sp,
+                    vy: Math.sin(ang) * sp - 25,
+                    r: Math.random() * 2.8 + 1.4,
+                    color,
+                    life: 0.45 + Math.random() * 0.35,
+                    maxLife: 0.8,
+                    gravity: 260
+                });
+            }
+        }
+
+        function spawnFloatingPoints(x, y, text, color = '#fde047') {
+            G.floatingTexts.push({
+                x, y,
+                text,
+                color,
+                life: 0.95,
+                maxLife: 0.95
+            });
+        }
+
+        function clearFwDomItems() {
+            G.fwDomItems.forEach(item => {
+                if (item.el && item.el.parentNode) item.el.parentNode.removeChild(item.el);
+            });
+            G.fwDomItems = [];
+        }
+
+        function spawnLoveFirework(customText = null, forcedPaletteIdx = null) {
+            const text = customText || pickNextFireworkMessage();
+            const pal = CONFIG.fwPalettes[
+                forcedPaletteIdx !== null ? forcedPaletteIdx % CONFIG.fwPalettes.length : Math.floor(Math.random() * CONFIG.fwPalettes.length)
+            ];
+
+            const screenX = clamp(colX + colW * (0.26 + Math.random() * 0.48), 96, viewW - 96);
+            const screenY = clamp(viewH * (0.22 + Math.random() * 0.22), 118, viewH * 0.48);
+
+            const sparks = [];
+            const sparkCount = 40;
+            for (let i = 0; i < sparkCount; i++) {
+                const ang = (Math.PI * 2 * i) / sparkCount + (Math.random() - 0.5) * 0.18;
+                const sp = 60 + Math.random() * 140;
+                sparks.push({
+                    x: screenX,
+                    y: screenY,
+                    vx: Math.cos(ang) * sp,
+                    vy: Math.sin(ang) * sp,
+                    r: Math.random() * 2.4 + 1.1,
+                    color: pal[i % pal.length],
+                    life: 1.0 + Math.random() * 0.5,
+                    maxLife: 1.5
+                });
+            }
+            G.fireworks.push({ x: screenX, y: screenY, sparks, ringR: 6, ringAlpha: 0.85, color: pal[0] });
+
+            const el = document.createElement('div');
+            el.className = 'sky-fw-text';
+            el.textContent = text;
+            const fontSize = viewW < 420 ? (text.length > 26 ? 15 : 18.5) : (text.length > 26 ? 18 : 21.5);
+            el.style.fontSize = `${fontSize}px`;
+            el.style.left = `${screenX}px`;
+            el.style.top = `${screenY}px`;
+            el.style.transform = 'translate(-50%, -50%) scale(0.7)';
+            el.style.opacity = '0';
+            el.style.textShadow = `0 0 12px ${pal[0]}, 0 0 26px ${pal[2]}, 0 2px 6px rgba(4, 8, 22, 0.95)`;
+            fwTextLayer.appendChild(el);
+
+            const rect = el.getBoundingClientRect();
+            const halfW = rect.width / 2 + 12;
+            const safeX = clamp(screenX, halfW, Math.max(halfW, viewW - halfW));
+            el.style.left = `${safeX}px`;
+
+            G.fwDomItems.push({
+                el,
+                baseY: screenY,
+                age: 0,
+                duration: 2.95
+            });
+
+            sfx.firework();
+        }
+
+        let toastTimer = null;
+        function showSkyToast(title, sub) {
+            skyToastTitle.textContent = title;
+            skyToastSub.textContent = sub;
+            skyToast.classList.remove('hidden', 'toast-drop');
+            void skyToast.offsetWidth;
+            skyToast.classList.add('toast-drop');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                skyToast.classList.add('hidden');
+            }, 3850);
+        }
+
+        /* =========================================================================
+           تولید هوشمند، چالشی و بدونِ بن‌بستِ پلتفرم‌ها، سکه‌ی ۱۹، آیتم‌ها و ابرها
+           ========================================================================= */
+        function spawnPlatformRow(y) {
+            const meters = Math.max(0, Math.round((G.baseGroundY - y) / CONFIG.pxPerMeter));
+            const diff = clamp(meters / 1800, 0, 1);
+            const lateDiff = clamp((meters - 1800) / 2600, 0, 1);
+
+            let type = 'normal';
+            const r = Math.random();
+            const canSpawnVanish = meters > 200
+                && G.lastRowType !== 'vanish'
+                && (G.lastSolidPlatY - y) <= 98;
+
+            if (meters > 85 && r < lerp(0.2, 0.56, diff) + lateDiff * 0.1) {
+                type = 'moving';
+            } else if (canSpawnVanish && r > lerp(0.88, 0.74, diff)) {
+                type = 'vanish';
+            }
+
+            G.lastRowType = type;
+            if (type !== 'vanish') {
+                G.lastSolidPlatY = y;
+            }
+
+            const w = Math.round(lerp(74, 48, diff) - lateDiff * 5);
+            const margin = 14;
+            const x = margin + Math.random() * Math.max(20, colW - w - margin * 2);
+
+            const plat = {
+                x,
+                y,
+                w,
+                h: 15,
+                type, // 'normal' | 'moving' | 'vanish' | 'break'
+                vx: type === 'moving' ? (Math.random() < 0.5 ? -1 : 1) * (lerp(72, 178, diff) + lateDiff * 32) : 0,
+                used: false,
+                broken: false,
+                fallVy: 0,
+                bounceAnim: 0
+            };
+            G.platforms.push(plat);
+
+            // پلتفرمِ شکننده‌ی تله‌ای کنارِ مسیر اصلی
+            if (meters > 120 && Math.random() < lerp(0.14, 0.34, diff)) {
+                const sideW = Math.round(lerp(62, 46, diff));
+                const sideX = x > colW * 0.5
+                    ? margin + Math.random() * Math.max(10, x - sideW - 28)
+                    : clamp(x + w + 22 + Math.random() * Math.max(10, colW - x - w - sideW - 28), margin, colW - sideW - margin);
+                if (Math.abs(sideX - x) > w * 0.85) {
+                    G.platforms.push({
+                        x: sideX,
+                        y: y + (Math.random() - 0.5) * 28,
+                        w: sideW,
+                        h: 14,
+                        type: 'break',
+                        vx: 0,
+                        used: false,
+                        broken: false,
+                        fallVy: 0,
+                        bounceAnim: 0
+                    });
+                }
+            }
+
+            // آیتم‌های ویژه (گل نرگس فنری، فانوس جت‌پک، سپر ماه، سکه‌ی طلایی ۱۹، ستاره)
+            if (type !== 'vanish') {
+                const pr = Math.random();
+                const springCut = lerp(0.08, 0.055, diff);
+                const jetpackCut = springCut + 0.016;
+                const shieldCut = jetpackCut + 0.015;
+                const coin19Cut = shieldCut + 0.055;
+
+                if (pr < springCut) {
+                    G.pickups.push({
+                        kind: 'spring',
+                        plat,
+                        x: plat.x + plat.w / 2,
+                        y: plat.y - 10,
+                        collected: false,
+                        phase: Math.random() * Math.PI * 2
+                    });
+                } else if (meters > 240 && pr < jetpackCut) {
+                    G.pickups.push({
+                        kind: 'jetpack',
+                        plat,
+                        x: plat.x + plat.w / 2,
+                        y: plat.y - 16,
+                        collected: false,
+                        phase: Math.random() * Math.PI * 2
+                    });
+                } else if (meters > 200 && pr < shieldCut && !G.player.hasShield) {
+                    G.pickups.push({
+                        kind: 'shield',
+                        plat,
+                        x: plat.x + plat.w / 2,
+                        y: plat.y - 17,
+                        collected: false,
+                        phase: Math.random() * Math.PI * 2
+                    });
+                } else if (meters > 40 && pr < coin19Cut) {
+                    // سکه‌ی طلاییِ ۱۹ سالگی (+۱۹۰ امتیاز)
+                    G.pickups.push({
+                        kind: 'coin19',
+                        plat: null,
+                        x: clamp(plat.x + plat.w / 2 + (Math.random() - 0.5) * 64, 28, colW - 28),
+                        y: plat.y - 44 - Math.random() * 20,
+                        collected: false,
+                        phase: Math.random() * Math.PI * 2
+                    });
+                } else if (pr > 0.8) {
+                    G.pickups.push({
+                        kind: 'star',
+                        plat: null,
+                        x: clamp(plat.x + plat.w / 2 + (Math.random() - 0.5) * 68, 26, colW - 26),
+                        y: plat.y - 40 - Math.random() * 22,
+                        collected: false,
+                        phase: Math.random() * Math.PI * 2
+                    });
+                }
+            }
+
+            // ابرِ اخمو و ابرِ طوفانیِ سریع
+            if (meters > 160 && Math.random() < lerp(0.085, 0.22, diff) + lateDiff * 0.05) {
+                const lastEnemy = G.enemies[G.enemies.length - 1];
+                if (!lastEnemy || Math.abs(lastEnemy.y - (y - 44)) > 175) {
+                    const isFast = meters > 750 && Math.random() < lerp(0.25, 0.55, diff);
+                    const baseSpd = isFast ? lerp(115, 188, diff) + lateDiff * 24 : lerp(60, 128, diff) + lateDiff * 18;
+                    G.enemies.push({
+                        x: 42 + Math.random() * Math.max(40, colW - 84),
+                        y: y - 44,
+                        vx: (Math.random() < 0.5 ? -1 : 1) * baseSpd,
+                        r: isFast ? 21 : 22,
+                        isFast,
+                        alive: true,
+                        phase: Math.random() * Math.PI * 2
+                    });
+                }
+            }
+        }
+
+        function ensurePlatformsUpTo(targetY) {
+            while (G.highestPlatY > targetY) {
+                const meters = Math.max(0, Math.round((G.baseGroundY - G.highestPlatY) / CONFIG.pxPerMeter));
+                const diff = clamp(meters / 1800, 0, 1);
+                const lateDiff = clamp((meters - 1800) / 2600, 0, 1);
+                let gap = lerp(64, 118, diff) + lateDiff * 14 + Math.random() * lerp(24, 28, diff);
+                gap = Math.min(gap, 162);
+
+                // تضمین ریاضیِ بدون بن‌بست نسبت به حداکثر پرش ۱۸۸ پیکسلی
+                if (G.lastRowType === 'vanish') {
+                    const maxGapToSolid = Math.max(62, 166 - (G.lastSolidPlatY - G.highestPlatY));
+                    gap = Math.min(gap, maxGapToSolid);
+                }
+
+                G.highestPlatY -= gap;
+                spawnPlatformRow(G.highestPlatY);
+            }
+        }
+
+        /* =========================================================================
+           شروع و ریست کردن بازی
+           ========================================================================= */
+        function resetGame() {
+            clearFwDomItems();
+            refillFwBag();
+
+            G.baseGroundY = viewH - 76;
+            G.cameraY = 0;
+            G.maxMeters = 0;
+            G.smoothMeters = 0;
+            G.prevBestMeters = G.bestMeters;
+            G.newRecordTriggered = false;
+            G.bonusScore = 0;
+            G.biomeIdx = 0;
+            G.shake = 0;
+            G.tipHidden = false;
+
+            G.firstFwDone = false;
+            G.milestone1900Done = false;
+            G.fwTimer = 5.5;
+
+            G.platforms = [];
+            G.pickups = [];
+            G.enemies = [];
+            G.particles = [];
+            G.fireworks = [];
+            G.floatingTexts = [];
+
+            const P = G.player;
+            P.x = colW / 2;
+            P.y = G.baseGroundY - 26;
+            P.vx = 0;
+            P.vy = CONFIG.jumpVel;
+            P.facing = 1;
+            P.hasShield = false;
+            P.jetpackTimer = 0;
+            P.squash = 0;
+            P.mood = 'normal';
+            P.moodTimer = 0;
+
+            G.platforms.push({
+                x: colW / 2 - 48,
+                y: G.baseGroundY,
+                w: 96,
+                h: 16,
+                type: 'normal',
+                vx: 0,
+                used: false,
+                broken: false,
+                fallVy: 0,
+                bounceAnim: 0
+            });
+
+            G.highestPlatY = G.baseGroundY - 8;
+            G.lastSolidPlatY = G.baseGroundY - 8;
+            G.lastRowType = 'normal';
+            ensurePlatformsUpTo(G.cameraY - viewH * 1.3);
+
+            controlTip.style.opacity = '1';
+            hudShieldBadge.classList.add('hidden');
+            hudShieldBadge.classList.remove('flex');
+            updateHUD();
+        }
+
+        function getBiomeForMeters(m) {
+            let idx = 0;
+            for (let i = 0; i < CONFIG.biomes.length; i++) {
+                if (m >= CONFIG.biomes[i].minMeters) idx = i;
+            }
+            return idx;
+        }
+
+        function updateHUD() {
+            const totalScore = G.maxMeters + G.bonusScore;
+            hudMeters.textContent = toFa(G.maxMeters);
+            hudScore.textContent = toFa(totalScore);
+            hudBiome.textContent = CONFIG.biomes[G.biomeIdx].name;
+
+            if (G.player.hasShield) {
+                hudShieldBadge.classList.remove('hidden');
+                hudShieldBadge.classList.add('flex');
+            } else {
+                hudShieldBadge.classList.add('hidden');
+                hudShieldBadge.classList.remove('flex');
+            }
+        }
+
+        /* =========================================================================
+           به‌روزرسانی فیزیک و منطق هر فریم (استاندارد، نرم و روان)
+           ========================================================================= */
+        function update(dt) {
+            G.time += dt;
+
+            // نرم‌سازی ارتفاعِ بصری آسمون
+            G.smoothMeters = lerp(G.smoothMeters, G.maxMeters, 1 - Math.exp(-dt * 1.9));
+
+            // شهاب‌سنگ‌های تصادفی در پس‌زمینه
+            const meteorW = rangeWeight(G.smoothMeters, 940, 1140, 1360, 1560);
+            const spaceW = smoothstep(1700, 2000, G.smoothMeters);
+            const meteorRate = 0.22 + meteorW * 2.1 + spaceW * 0.35;
+            if (Math.random() < meteorRate * dt && shootingStars.length < 7) {
+                shootingStars.push({
+                    x: Math.random() * viewW * 0.9 + viewW * 0.1,
+                    y: Math.random() * viewH * 0.45,
+                    vx: -(300 + Math.random() * 220),
+                    vy: 130 + Math.random() * 130,
+                    life: 0.6 + Math.random() * 0.35,
+                    maxLife: 0.95,
+                    color: Math.random() > 0.4 ? '#fef08a' : '#f9a8d4'
+                });
+            }
+            for (let i = shootingStars.length - 1; i >= 0; i--) {
+                const s = shootingStars[i];
+                s.x += s.vx * dt;
+                s.y += s.vy * dt;
+                s.life -= dt;
+                if (s.life <= 0) shootingStars.splice(i, 1);
+            }
+
+            if (G.mode !== 'playing') return;
+
+            const P = G.player;
+
+            // پلک زدنِ طبیعیِ نرگس
+            P.blinkTimer -= dt;
+            if (P.blinkTimer <= 0) {
+                P.blinkDur = 0.13;
+                P.blinkTimer = 2.4 + Math.random() * 2.6;
+            }
+            if (P.blinkDur > 0) P.blinkDur -= dt;
+
+            if (P.moodTimer > 0) {
+                P.moodTimer -= dt;
+                if (P.moodTimer <= 0) P.mood = 'normal';
+            }
+
+            P.squash = lerp(P.squash, 0, Math.min(1, dt * 10));
+            if (G.shake > 0) G.shake = Math.max(0, G.shake - dt * 26);
+
+            // کنترل افقیِ استاندارد و ابریشمی (نه خشک و زیادی تیز!)
+            const maxHorizSpeed = 460;
+            if (G.input.pointerActive) {
+                const targetLocal = G.input.pointerTargetX - colX;
+                const diffX = targetLocal - P.x;
+                const desiredVx = clamp(diffX * 8.8, -maxHorizSpeed, maxHorizSpeed);
+                P.vx = lerp(P.vx, desiredVx, 1 - Math.exp(-dt * 18));
+            } else {
+                const dir = (G.input.right ? 1 : 0) - (G.input.left ? 1 : 0);
+                if (dir !== 0) {
+                    P.vx = lerp(P.vx, dir * 390, 1 - Math.exp(-dt * 12));
+                } else {
+                    P.vx *= Math.pow(0.008, dt);
+                }
+            }
+
+            if (Math.abs(P.vx) > 22) P.facing = P.vx > 0 ? 1 : -1;
+            P.x += P.vx * dt;
+
+            // عبور از لبه‌ی چپ و راست ستون (Wrap-around)
+            if (P.x < -16) P.x = colW + 16;
+            else if (P.x > colW + 16) P.x = -16;
+
+            // فیزیک عمودی (استاندارد و روان)
+            const prevBottom = P.y + 24;
+            if (P.jetpackTimer > 0) {
+                P.jetpackTimer -= dt;
+                P.vy = CONFIG.jetpackSpeed;
+                P.mood = 'happy';
+                if (Math.random() < 0.75) {
+                    G.particles.push({
+                        x: colX + P.x + (Math.random() - 0.5) * 14,
+                        y: P.y + 28,
+                        vx: (Math.random() - 0.5) * 50,
+                        vy: 120 + Math.random() * 80,
+                        r: Math.random() * 3.2 + 1.5,
+                        color: Math.random() > 0.4 ? '#fde047' : '#fb923c',
+                        life: 0.38,
+                        maxLife: 0.38,
+                        gravity: 80
+                    });
+                }
+            } else {
+                P.vy += CONFIG.gravity * dt;
+                if (P.vy > 960) P.vy = 960;
+                if (P.vy > 430 && P.mood !== 'falling') P.mood = 'falling';
+            }
+
+            P.y += P.vy * dt;
+            const currBottom = P.y + 24;
+
+            // حرکت و برخوردِ پلتفرم‌ها
+            for (let i = G.platforms.length - 1; i >= 0; i--) {
+                const pl = G.platforms[i];
+                if (pl.type === 'moving') {
+                    pl.x += pl.vx * dt;
+                    if (pl.x < 10) {
+                        pl.x = 10;
+                        pl.vx = Math.abs(pl.vx);
+                    } else if (pl.x + pl.w > colW - 10) {
+                        pl.x = colW - 10 - pl.w;
+                        pl.vx = -Math.abs(pl.vx);
+                    }
+                }
+                if (pl.broken) {
+                    pl.fallVy += 850 * dt;
+                    pl.y += pl.fallVy * dt;
+                }
+                if (pl.bounceAnim > 0) {
+                    pl.bounceAnim = Math.max(0, pl.bounceAnim - dt * 5);
+                }
+
+                if (P.vy > 0 && !pl.broken && !pl.used) {
+                    const hitX = P.x + 15 > pl.x && P.x - 15 < pl.x + pl.w;
+                    const hitY = prevBottom <= pl.y + 10 && currBottom >= pl.y - 2;
+                    if (hitX && hitY) {
+                        if (pl.type === 'break') {
+                            pl.broken = true;
+                            pl.fallVy = 60;
+                            sfx.stomp();
+                            burst(colX + P.x, pl.y, '#94a3b8', 7, 100);
+                        } else {
+                            P.y = pl.y - 24;
+                            P.squash = 1;
+                            pl.bounceAnim = 1;
+                            if (pl.type === 'vanish') {
+                                pl.used = true;
+                                P.vy = CONFIG.jumpVel;
+                                burst(colX + P.x, pl.y, '#f9a8d4', 10, 120);
+                            } else {
+                                P.vy = CONFIG.jumpVel;
+                                burst(colX + P.x, pl.y, '#fff4d2', 5, 65);
+                            }
+                            if (P.mood === 'falling' || P.mood === 'wow') P.mood = 'normal';
+                            sfx.bounce();
+                        }
+                    }
+                }
+
+                if (pl.y > G.cameraY + viewH + 120 || pl.used) {
+                    G.platforms.splice(i, 1);
+                }
+            }
+
+            // بررسی آیتم‌های ویژه
+            for (let i = G.pickups.length - 1; i >= 0; i--) {
+                const it = G.pickups[i];
+                it.phase += dt * 4;
+                if (it.plat) {
+                    it.x = it.plat.x + it.plat.w / 2;
+                    it.y = it.plat.y - (it.kind === 'spring' ? 10 : 16);
+                }
+                const dist = Math.hypot(P.x - it.x, P.y - it.y);
+                if (!it.collected && dist < (it.kind === 'spring' ? 30 : 32)) {
+                    if (it.kind === 'spring') {
+                        if (P.vy > -120) {
+                            P.vy = CONFIG.springVel;
+                            P.squash = -0.75;
+                            P.mood = 'happy';
+                            P.moodTimer = 0.7;
+                            G.bonusScore += 35;
+                            sfx.spring();
+                            burst(colX + it.x, it.y, '#fde047', 16, 170);
+                            spawnFloatingPoints(colX + it.x, it.y - 12, '+۳۵ 🌼', '#fde047');
+                        }
+                    } else if (it.kind === 'jetpack') {
+                        it.collected = true;
+                        P.jetpackTimer = CONFIG.jetpackDuration;
+                        P.mood = 'happy';
+                        P.moodTimer = CONFIG.jetpackDuration;
+                        G.bonusScore += 80;
+                        sfx.jetpack();
+                        burst(colX + it.x, it.y, '#fb923c', 20, 185);
+                        spawnFloatingPoints(colX + it.x, it.y - 12, 'پرواز! 🏮', '#fdba74');
+                    } else if (it.kind === 'shield') {
+                        it.collected = true;
+                        P.hasShield = true;
+                        P.mood = 'happy';
+                        P.moodTimer = 0.6;
+                        G.bonusScore += 40;
+                        sfx.shield();
+                        burst(colX + it.x, it.y, '#7dd3fc', 16, 150);
+                        spawnFloatingPoints(colX + it.x, it.y - 12, 'سپرِ ماه 🛡️', '#7dd3fc');
+                    } else if (it.kind === 'coin19') {
+                        it.collected = true;
+                        P.mood = 'happy';
+                        P.moodTimer = 0.55;
+                        G.bonusScore += 190;
+                        sfx.coin19();
+                        burst(colX + it.x, it.y, '#fde047', 12, 160);
+                        burst(colX + it.x, it.y, '#f9a8d4', 8, 130);
+                        spawnFloatingPoints(colX + it.x, it.y - 12, '+۱۹۰ 🎂', '#f8da84');
+                    } else if (it.kind === 'star') {
+                        it.collected = true;
+                        G.bonusScore += 50;
+                        sfx.star();
+                        burst(colX + it.x, it.y, '#fde047', 10, 130);
+                        spawnFloatingPoints(colX + it.x, it.y - 10, '+۵۰ ✨', '#fef08a');
+                    }
+                }
+                if (it.collected || it.y > G.cameraY + viewH + 120) {
+                    G.pickups.splice(i, 1);
+                }
+            }
+
+            // ابرهای اخمو و طوفانی
+            for (let i = G.enemies.length - 1; i >= 0; i--) {
+                const en = G.enemies[i];
+                en.phase += dt * 4.5;
+                en.x += en.vx * dt;
+                if (en.x < 28) {
+                    en.x = 28;
+                    en.vx = Math.abs(en.vx);
+                } else if (en.x > colW - 28) {
+                    en.x = colW - 28;
+                    en.vx = -Math.abs(en.vx);
+                }
+
+                const dist = Math.hypot(P.x - en.x, P.y - en.y);
+                if (en.alive && dist < P.radius + en.r - 3) {
+                    if (P.jetpackTimer > 0 || (P.vy > 0 && P.y < en.y - 4)) {
+                        en.alive = false;
+                        if (P.jetpackTimer <= 0) P.vy = CONFIG.stompVel;
+                        P.mood = 'happy';
+                        P.moodTimer = 0.55;
+                        G.bonusScore += 100;
+                        G.shake = 5;
+                        sfx.stomp();
+                        burst(colX + en.x, en.y, '#c4b5fd', 20, 195);
+                        spawnFloatingPoints(colX + en.x, en.y - 14, '+۱۰۰ 💥', '#e9d5ff');
+                    } else if (P.hasShield) {
+                        en.alive = false;
+                        P.hasShield = false;
+                        P.vy = CONFIG.jumpVel * 0.9;
+                        P.mood = 'wow';
+                        P.moodTimer = 0.55;
+                        G.shake = 7;
+                        sfx.shieldBreak();
+                        burst(colX + P.x, P.y, '#7dd3fc', 22, 200);
+                        spawnFloatingPoints(colX + P.x, P.y - 16, 'سپر نجاتت داد!', '#7dd3fc');
+                    } else {
+                        P.vy = 240;
+                        P.mood = 'falling';
+                        G.shake = 10;
+                        sfx.gameOver();
+                        burst(colX + P.x, P.y, '#f43f5e', 16, 160);
+                        en.alive = false;
+                    }
+                }
+
+                if (!en.alive || en.y > G.cameraY + viewH + 140) {
+                    G.enemies.splice(i, 1);
+                }
+            }
+
+            // حرکتِ ابریشمیِ دوربین رو به بالا
+            const desiredCam = P.y - viewH * 0.42;
+            if (desiredCam < G.cameraY) {
+                G.cameraY = lerp(G.cameraY, desiredCam, 1 - Math.exp(-dt * 14));
+            }
+
+            // محاسبه‌ی ارتفاع و بررسی رکوردها، لایه‌های آسمون و فشفشه‌ها
+            const currMeters = Math.max(0, Math.round((G.baseGroundY - P.y) / CONFIG.pxPerMeter));
+            if (currMeters > G.maxMeters) {
+                G.maxMeters = currMeters;
+                if (G.maxMeters > 45 && !G.tipHidden) {
+                    G.tipHidden = true;
+                    controlTip.style.opacity = '0';
+                }
+
+                // بررسی تغییر آسمون (۱۰ لایه)
+                const newBiome = getBiomeForMeters(G.maxMeters);
+                if (newBiome !== G.biomeIdx) {
+                    G.biomeIdx = newBiome;
+                    const b = CONFIG.biomes[newBiome];
+                    showSkyToast(`آسمونِ جدید: ${b.name}`, b.sub);
+                }
+
+                // اولین فشفشه‌ی ویژه روی ۱۹۰ متر
+                if (!G.firstFwDone && G.maxMeters >= 190) {
+                    G.firstFwDone = true;
+                    G.fwTimer = 7.5;
+                    spawnLoveFirework('علی میمیره برات نرگس', 0);
+                }
+
+                // شکستنِ رکورد قبلی
+                if (!G.newRecordTriggered && G.prevBestMeters > 20 && G.maxMeters > G.prevBestMeters) {
+                    G.newRecordTriggered = true;
+                    sfx.newRecord();
+                    spawnLoveFirework('رکورد جدید زدیییییی', 1);
+                }
+
+                // جشنِ ویژه روی ۱۹۰۰ متر (کهکشان ۱۹)
+                if (!G.milestone1900Done && G.maxMeters >= 1900) {
+                    G.milestone1900Done = true;
+                    G.fwTimer = 8.5;
+                    spawnLoveFirework('تولدت مبارک همه فکر و ذکر علی', 0);
+                }
+            }
+
+            // فشفشه‌های عاشقانه‌ی رندوم و بدون تکرار در طول صعود
+            if (G.maxMeters >= 80) {
+                G.fwTimer -= dt;
+                if (G.fwTimer <= 0) {
+                    G.fwTimer = 6.2 + Math.random() * 4.5;
+                    spawnLoveFirework();
+                }
+            }
+
+            // تولید پلتفرم‌های جدید بالاتر از صفحه
+            ensurePlatformsUpTo(G.cameraY - viewH * 1.15);
+
+            // به‌روزرسانی ذرات، فشفشه‌ها و متن‌های شناور
+            for (let i = G.particles.length - 1; i >= 0; i--) {
+                const pt = G.particles[i];
+                pt.x += pt.vx * dt;
+                pt.y += pt.vy * dt;
+                pt.vy += pt.gravity * dt;
+                pt.life -= dt;
+                if (pt.life <= 0) G.particles.splice(i, 1);
+            }
+
+            for (let i = G.fireworks.length - 1; i >= 0; i--) {
+                const fw = G.fireworks[i];
+                fw.ringR += 155 * dt;
+                fw.ringAlpha = Math.max(0, fw.ringAlpha - 1.5 * dt);
+                let aliveCount = 0;
+                for (let j = 0; j < fw.sparks.length; j++) {
+                    const sp = fw.sparks[j];
+                    sp.x += sp.vx * dt;
+                    sp.y += sp.vy * dt;
+                    sp.vx *= Math.pow(0.28, dt);
+                    sp.vy = sp.vy * Math.pow(0.28, dt) + 65 * dt;
+                    sp.life -= dt;
+                    if (sp.life > 0) aliveCount++;
+                }
+                if (aliveCount === 0 && fw.ringAlpha <= 0) {
+                    G.fireworks.splice(i, 1);
+                }
+            }
+
+            for (let i = G.fwDomItems.length - 1; i >= 0; i--) {
+                const item = G.fwDomItems[i];
+                item.age += dt;
+                const p = item.age / item.duration;
+                if (p >= 1) {
+                    if (item.el.parentNode) item.el.parentNode.removeChild(item.el);
+                    G.fwDomItems.splice(i, 1);
+                    continue;
+                }
+                let opacity = 1;
+                let sc = 1;
+                if (p < 0.14) {
+                    opacity = p / 0.14;
+                    sc = lerp(0.72, 1.04, p / 0.14);
+                } else if (p < 0.25) {
+                    sc = lerp(1.04, 1.0, (p - 0.14) / 0.11);
+                } else if (p > 0.72) {
+                    opacity = Math.max(0, 1 - (p - 0.72) / 0.28);
+                }
+                const liftY = -p * 42;
+                item.el.style.opacity = String(opacity.toFixed(3));
+                item.el.style.transform = `translate(-50%, calc(-50% + ${liftY.toFixed(1)}px)) scale(${sc.toFixed(3)})`;
+            }
+
+            for (let i = G.floatingTexts.length - 1; i >= 0; i--) {
+                const ft = G.floatingTexts[i];
+                ft.y -= 42 * dt;
+                ft.life -= dt;
+                if (ft.life <= 0) G.floatingTexts.splice(i, 1);
+            }
+
+            updateHUD();
+
+            // سقوط از پایین صفحه → پایان دور
+            if (P.y - G.cameraY > viewH + 70) {
+                triggerGameOver();
+            }
+        }
+
+        /* =========================================================================
+           پایانِ دور و محاسبه‌ی پیام‌ها و پیشرفتِ آسمونِ بعدی
+           ========================================================================= */
+        function triggerGameOver() {
+            G.mode = 'over';
+            sfx.gameOver();
+            clearFwDomItems();
+
+            const totalScore = G.maxMeters + G.bonusScore;
+            const isNewRecord = G.maxMeters > G.bestMeters;
+            if (isNewRecord) {
+                G.bestMeters = G.maxMeters;
+            }
+            if (totalScore > G.bestScore) {
+                G.bestScore = totalScore;
+            }
+            saveBestRecord(G.bestMeters, G.bestScore);
+            menuBestText.textContent = `بهترین رکورد: ${toFa(G.bestMeters)} متر`;
+
+            overMeters.textContent = `${toFa(G.maxMeters)}م`;
+            overScore.textContent = toFa(totalScore);
+            overBest.textContent = `${toFa(G.bestMeters)}م`;
+
+            if (isNewRecord && G.maxMeters > 0) {
+                newRecordBadge.classList.remove('hidden');
+                overTitle.textContent = 'رکوردِ تازه ثبت شد!';
+                overSub.textContent = '  هه، عالی بود عشق من. بفرست برای علی ببین به گرد پات میرسه یا نههه  ';
+            } else {
+                newRecordBadge.classList.add('hidden');
+                if (G.maxMeters >= 4500) {
+                    overTitle.textContent = 'رسیدی به آسمونِ بی‌نهایتِ ما!';
+                    overSub.textContent = 'واقعاً شاهکار کردی نرگسم — دیگه هیچ سقفی جلودارت نیست!';
+                } else if (G.maxMeters >= 1900) {
+                    overTitle.textContent = 'از کهکشانِ ۱۹ هم رد شدی!';
+                    overSub.textContent = 'یه کم دیگه بری بالا می‌رسی به سحابی و سیاره‌ها — یه دورِ دیگه بزنیم!';
+                } else if (G.maxMeters >= 700) {
+                    overTitle.textContent = 'تا بالای شفقِ قطبی رفتی!';
+                    overSub.textContent = 'خیلی خوب اومدی بالا نرگسِ من — یه دورِ دیگه رکوردتو بترکون!';
+                } else {
+                    overTitle.textContent = 'آخ، یه قدم مونده بود!';
+                    overSub.textContent = 'گرمای اولش بود؛ الان قلقش دستت اومد، یه دورِ دیگه بریم بالا.';
+                }
+            }
+
+            const nextIdx = G.biomeIdx + 1;
+            if (nextIdx < CONFIG.biomes.length) {
+                const currMin = CONFIG.biomes[G.biomeIdx].minMeters;
+                const nextB = CONFIG.biomes[nextIdx];
+                const pct = clamp(Math.round(((G.maxMeters - currMin) / (nextB.minMeters - currMin)) * 100), 0, 100);
+                nextBiomeLabel.textContent = `تا «${nextB.name}» (${toFa(nextB.minMeters)}م)`;
+                nextBiomePct.textContent = `${toFa(pct)}٪`;
+                nextBiomeBar.style.width = `${pct}%`;
+            } else {
+                nextBiomeLabel.textContent = 'به بالاترین آسمون رسیدی! ✨';
+                nextBiomePct.textContent = '۱۰۰٪';
+                nextBiomeBar.style.width = '100%';
+            }
+
+            copyToast.style.opacity = '0';
+            hudLayer.classList.add('hidden');
+            gameOverOverlay.classList.remove('hidden');
+            gameOverOverlay.classList.add('flex');
+        }
+
+        /* =========================================================================
+           رسمِ ۱۰ لایه‌ی آسمون با محوشدن و ظاهرشدنِ کاملاً نرم و تدریجی (Smooth Fade)
+           ========================================================================= */
+        function drawSkyBackground() {
+            const m = G.smoothMeters;
+
+            let segIdx = 0;
+            for (let i = 0; i < CONFIG.biomes.length - 1; i++) {
+                if (m >= CONFIG.biomes[i].minMeters) segIdx = i;
+            }
+            const bCur = CONFIG.biomes[segIdx];
+            const bNext = CONFIG.biomes[Math.min(CONFIG.biomes.length - 1, segIdx + 1)];
+            let blend = 0;
+            if (bNext !== bCur) {
+                const span = bNext.minMeters - bCur.minMeters;
+                blend = smoothstep(bCur.minMeters + span * 0.35, bNext.minMeters, m);
+            }
+
+            const cTop = lerpRGB(bCur.top, bNext.top, blend);
+            const cMid = lerpRGB(bCur.mid, bNext.mid, blend);
+            const cBot = lerpRGB(bCur.bot, bNext.bot, blend);
+
+            const bgGrad = ctx.createLinearGradient(0, 0, 0, viewH);
+            bgGrad.addColorStop(0, cTop);
+            bgGrad.addColorStop(0.55, cMid);
+            bgGrad.addColorStop(1, cBot);
+            ctx.fillStyle = bgGrad;
+            ctx.fillRect(0, 0, viewW, viewH);
+
+            // ۱. ستاره‌های چشمک‌زن با پارالاکس
+            for (let i = 0; i < bgStars.length; i++) {
+                const st = bgStars[i];
+                const sy = ((st.y - G.cameraY * st.depth) % viewH + viewH) % viewH;
+                const tw = 0.38 + 0.62 * (0.5 + 0.5 * Math.sin(G.time * st.speed + st.phase));
+                ctx.globalAlpha = tw;
+                ctx.fillStyle = st.tint;
+                ctx.beginPath();
+                ctx.arc(st.x, sy, st.r, 0, Math.PI * 2);
+                ctx.fill();
+            }
+            ctx.globalAlpha = 1;
+
+            // ۲. هلال ماهِ درخشان
+            const moonBoost = rangeWeight(m, 1220, 1540, 1820, 2120);
+            const moonR = 24 + moonBoost * 24;
+            const moonX = colX + colW * 0.8;
+            const moonY = 92;
+            ctx.save();
+            const halo = ctx.createRadialGradient(moonX, moonY, moonR * 0.3, moonX, moonY, moonR * 3.2);
+            halo.addColorStop(0, `rgba(254, 240, 138, ${0.24 + moonBoost * 0.24})`);
+            halo.addColorStop(1, 'rgba(254, 240, 138, 0)');
+            ctx.fillStyle = halo;
+            ctx.beginPath();
+            ctx.arc(moonX, moonY, moonR * 3.2, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.fillStyle = '#fef3c7';
+            ctx.beginPath();
+            ctx.arc(moonX, moonY, moonR, 0.35, Math.PI * 2 - 0.85, false);
+            ctx.arc(moonX + moonR * 0.38, moonY - moonR * 0.14, moonR * 0.82, -0.55, 0.65, true);
+            ctx.closePath();
+            ctx.fill();
+            ctx.restore();
+
+            // ۳. شفق قطبیِ مواج (محوشدن و ورودِ کاملاً تدریجی)
+            const auroraW = Math.max(
+                rangeWeight(m, 550, 790, 960, 1190),
+                0.68 * smoothstep(4200, 4680, m)
+            );
+            if (auroraW > 0.005) {
+                const auroraAlpha = 0.34 * auroraW;
+                ctx.save();
+                for (let band = 0; band < 3; band++) {
+                    const yBase = viewH * (0.18 + band * 0.12) - (1 - auroraW) * 28;
+                    const ag = ctx.createLinearGradient(0, yBase - 80, 0, yBase + 90);
+                    ag.addColorStop(0, 'rgba(45, 212, 191, 0)');
+                    ag.addColorStop(0.45, band === 1
+                        ? `rgba(167, 139, 250, ${auroraAlpha * 0.7})`
+                        : `rgba(52, 211, 153, ${auroraAlpha})`);
+                    ag.addColorStop(1, 'rgba(45, 212, 191, 0)');
+                    ctx.fillStyle = ag;
+                    ctx.beginPath();
+                    ctx.moveTo(0, yBase + 90);
+                    for (let px = 0; px <= viewW; px += 28) {
+                        const wy = yBase + Math.sin(px * 0.009 + G.time * 0.52 + band * 1.7) * 24;
+                        ctx.lineTo(px, wy);
+                    }
+                    ctx.lineTo(viewW, yBase + 90);
+                    ctx.closePath();
+                    ctx.fill();
+                }
+                ctx.restore();
+            }
+
+            // ۴. نوار کهکشانِ راه شیری و صورتِ فلکیِ عدد ۱۹ (در منو هم محو و قشنگ دیده می‌شه)
+            const galaxyW = smoothstep(1620, 2040, m);
+            if (galaxyW > 0.005) {
+                ctx.save();
+                ctx.translate(viewW * 0.5, viewH * 0.44);
+                ctx.rotate(-0.48);
+                const mg = ctx.createLinearGradient(-viewW, 0, viewW, 0);
+                mg.addColorStop(0, 'rgba(196, 181, 253, 0)');
+                mg.addColorStop(0.5, `rgba(216, 180, 254, ${galaxyW * 0.24})`);
+                mg.addColorStop(1, 'rgba(196, 181, 253, 0)');
+                ctx.fillStyle = mg;
+                ctx.fillRect(-viewW, -60, viewW * 2, 120);
+                ctx.restore();
+            }
+
+            const const19W = Math.max(
+                G.mode === 'menu' ? 0.35 : 0,
+                rangeWeight(m, 0, 10, 120, 260) * 0.38,
+                rangeWeight(m, 1740, 2020, 2280, 2560),
+                0.85 * smoothstep(4280, 4720, m)
+            );
+            if (const19W > 0.005) {
+                drawConstellation19(colX + colW * 0.5, viewH * 0.25, const19W * 0.65);
+            }
+
+            // ۵. سحابیِ رزگلد (لایه ۷) و طلوع صورتیِ فضا (لایه ۹)
+            const nebulaW = rangeWeight(m, 2220, 2540, 2860, 3160);
+            if (nebulaW > 0.005) {
+                ctx.save();
+                const nb = ctx.createRadialGradient(viewW * 0.35, viewH * 0.52, 20, viewW * 0.35, viewH * 0.52, viewW * 0.65);
+                nb.addColorStop(0, `rgba(244, 114, 182, ${0.24 * nebulaW})`);
+                nb.addColorStop(0.55, `rgba(251, 191, 36, ${0.09 * nebulaW})`);
+                nb.addColorStop(1, 'rgba(244, 114, 182, 0)');
+                ctx.fillStyle = nb;
+                ctx.fillRect(0, 0, viewW, viewH);
+                ctx.restore();
+            }
+
+            const sunriseW = rangeWeight(m, 3480, 3860, 4320, 4680);
+            if (sunriseW > 0.005) {
+                ctx.save();
+                const sr = ctx.createRadialGradient(viewW * 0.5, viewH * 0.88, 20, viewW * 0.5, viewH * 0.88, viewW * 0.85);
+                sr.addColorStop(0, `rgba(253, 164, 175, ${0.32 * sunriseW})`);
+                sr.addColorStop(0.5, `rgba(251, 146, 60, ${0.15 * sunriseW})`);
+                sr.addColorStop(1, 'rgba(251, 146, 60, 0)');
+                ctx.fillStyle = sr;
+                ctx.fillRect(0, 0, viewW, viewH);
+                ctx.restore();
+            }
+
+            // ۶. سیاره‌ی حلقه‌دار زحل و قمرش (لایه ۸ و ۱۰)
+            const saturnW = Math.max(
+                rangeWeight(m, 2800, 3140, 3540, 3880),
+                0.9 * smoothstep(4280, 4720, m)
+            );
+            if (saturnW > 0.005) {
+                const sx = colX + colW * 0.24;
+                const sy = viewH * 0.24 + Math.sin(G.time * 0.6) * 5 - (1 - saturnW) * 32;
+                ctx.save();
+                ctx.globalAlpha = saturnW;
+                ctx.translate(sx, sy);
+                ctx.rotate(-0.28);
+
+                ctx.strokeStyle = 'rgba(253, 224, 71, 0.5)';
+                ctx.lineWidth = 4.5;
+                ctx.beginPath();
+                ctx.ellipse(0, 0, 44, 12, 0, Math.PI, Math.PI * 2);
+                ctx.stroke();
+
+                const pg = ctx.createRadialGradient(-8, -8, 4, 0, 0, 22);
+                pg.addColorStop(0, '#fde68a');
+                pg.addColorStop(0.7, '#d8b4fe');
+                pg.addColorStop(1, '#4c1d95');
+                ctx.fillStyle = pg;
+                ctx.beginPath();
+                ctx.arc(0, 0, 21, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.strokeStyle = 'rgba(254, 240, 138, 0.78)';
+                ctx.lineWidth = 4.5;
+                ctx.beginPath();
+                ctx.ellipse(0, 0, 44, 12, 0, 0, Math.PI);
+                ctx.stroke();
+                ctx.restore();
+            }
+
+            // ۷. ابرهای نرمِ پس‌زمینه (لایه ۲ ارغوانی و لایه ۵ طلایی)
+            const twilightCloudW = rangeWeight(m, 210, 420, 610, 800);
+            const goldenCloudW = rangeWeight(m, 1290, 1520, 1790, 2020);
+            const drawSoftClouds = (weight, colorRgb) => {
+                if (weight <= 0.005) return;
+                ctx.save();
+                ctx.fillStyle = `rgba(${colorRgb}, ${(0.095 * weight).toFixed(4)})`;
+                for (let c = 0; c < 4; c++) {
+                    const cx = ((c * 170 + G.time * (9 + c * 2.5)) % (viewW + 180)) - 90;
+                    const cy = viewH * (0.26 + c * 0.16);
+                    ctx.beginPath();
+                    ctx.arc(cx, cy, 42, 0, Math.PI * 2);
+                    ctx.arc(cx + 34, cy + 6, 32, 0, Math.PI * 2);
+                    ctx.arc(cx - 32, cy + 8, 28, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+                ctx.restore();
+            };
+            drawSoftClouds(twilightCloudW, '244, 167, 193');
+            drawSoftClouds(goldenCloudW, '253, 224, 71');
+
+            // ۸. شهاب‌سنگ‌ها
+            for (let i = 0; i < shootingStars.length; i++) {
+                const s = shootingStars[i];
+                const a = clamp(s.life / s.maxLife, 0, 1);
+                const sg = ctx.createLinearGradient(s.x, s.y, s.x - s.vx * 0.16, s.y - s.vy * 0.16);
+                sg.addColorStop(0, s.color);
+                sg.addColorStop(1, 'rgba(255,255,255,0)');
+                ctx.save();
+                ctx.globalAlpha = a;
+                ctx.strokeStyle = sg;
+                ctx.lineWidth = 2.2;
+                ctx.lineCap = 'round';
+                ctx.beginPath();
+                ctx.moveTo(s.x, s.y);
+                ctx.lineTo(s.x - s.vx * 0.16, s.y - s.vy * 0.16);
+                ctx.stroke();
+                ctx.restore();
+            }
+
+            // ۹. دشتِ شبانه‌ی نرگس + کیک کوچولوی ۱۹ سالگی + ریسه‌ی جشن + کرم‌های شب‌تاب
+            const groundScreenY = G.baseGroundY - G.cameraY + 26;
+            if (groundScreenY < viewH + 160) {
+                ctx.save();
+                ctx.fillStyle = '#111c36';
+                ctx.beginPath();
+                ctx.moveTo(0, viewH + 10);
+                ctx.lineTo(0, groundScreenY - 12);
+                ctx.quadraticCurveTo(viewW * 0.25, groundScreenY - 42, viewW * 0.5, groundScreenY - 10);
+                ctx.quadraticCurveTo(viewW * 0.78, groundScreenY + 18, viewW, groundScreenY - 22);
+                ctx.lineTo(viewW, viewH + 10);
+                ctx.closePath();
+                ctx.fill();
+
+                for (let fx = 28; fx < viewW - 20; fx += 64) {
+                    const fy = groundScreenY - 6 + Math.sin(fx * 0.04) * 10;
+                    drawMiniDaffodil(ctx, fx, fy, 7.5);
+                }
+
+                // المان‌های ظریف جشن ۱۹ سالگی روی دشت
+                drawMeadowBirthdayDecor(groundScreenY);
+
+                for (let i = 0; i < fireflies.length; i++) {
+                    const ff = fireflies[i];
+                    const fy = groundScreenY - ff.y * 0.7 + Math.sin(G.time * ff.speed + ff.phase) * 14;
+                    const fx = ff.x + Math.cos(G.time * ff.speed * 0.7 + ff.phase) * 16;
+                    const al = 0.25 + 0.65 * (0.5 + 0.5 * Math.sin(G.time * 3 + ff.phase));
+                    ctx.fillStyle = `rgba(253, 224, 71, ${al})`;
+                    ctx.beginPath();
+                    ctx.arc(fx, fy, ff.r, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+                ctx.restore();
+            }
+
+            // ۱۰. خطوط خیلی محوِ حاشیه‌ی ستونِ بازی روی صفحه‌های عریض
+            if (viewW > CONFIG.maxColW + 20) {
+                ctx.save();
+                ctx.strokeStyle = 'rgba(246, 217, 146, 0.1)';
+                ctx.lineWidth = 1;
+                ctx.beginPath();
+                ctx.moveTo(colX, 0);
+                ctx.lineTo(colX, viewH);
+                ctx.moveTo(colX + colW, 0);
+                ctx.lineTo(colX + colW, viewH);
+                ctx.stroke();
+                ctx.restore();
+            }
+        }
+
+        function drawConstellation19(cx, cy, alpha) {
+            ctx.save();
+            ctx.globalAlpha = clamp(alpha, 0, 0.68);
+            ctx.strokeStyle = 'rgba(254, 240, 138, 0.58)';
+            ctx.lineWidth = 1.25;
+
+            const pts1 = [
+                [-42, -26], [-30, -38], [-30, 28], [-44, 28], [-16, 28]
+            ];
+            const pts9 = [
+                [38, -22], [24, -38], [8, -26], [8, -8], [22, 2], [38, -10], [36, 12], [20, 28], [6, 24]
+            ];
+
+            const drawChain = (pts) => {
+                ctx.beginPath();
+                pts.forEach((p, i) => {
+                    if (i === 0) ctx.moveTo(cx + p[0], cy + p[1]);
+                    else ctx.lineTo(cx + p[0], cy + p[1]);
+                });
+                ctx.stroke();
+                pts.forEach((p, idx) => {
+                    const tw = 0.75 + 0.25 * Math.sin(G.time * 3 + idx);
+                    ctx.fillStyle = '#fffbeb';
+                    ctx.beginPath();
+                    ctx.arc(cx + p[0], cy + p[1], 2.5 * tw, 0, Math.PI * 2);
+                    ctx.fill();
+                });
+            };
+            drawChain(pts1);
+            drawChain(pts9);
+            ctx.restore();
+        }
+
+        /* =========================================================================
+           رسمِ خط‌های افتخارِ ضرایب ۱۹۰ متر وسط آسمون
+           ========================================================================= */
+        function drawMilestone19Lines() {
+            const topMeters = Math.max(0, Math.ceil((G.baseGroundY - G.cameraY) / CONFIG.pxPerMeter));
+            const botMeters = Math.max(0, Math.floor((G.baseGroundY - (G.cameraY + viewH)) / CONFIG.pxPerMeter));
+            const firstStep = Math.max(190, Math.ceil(botMeters / 190) * 190);
+
+            for (let mk = firstStep; mk <= topMeters; mk += 190) {
+                const worldY = G.baseGroundY - mk * CONFIG.pxPerMeter;
+                const sy = worldY - G.cameraY;
+                if (sy < -20 || sy > viewH + 20) continue;
+
+                const is1900 = mk === 1900;
+                ctx.save();
+                ctx.setLineDash(is1900 ? [8, 5] : [4, 7]);
+                ctx.strokeStyle = is1900 ? 'rgba(253, 224, 71, 0.48)' : 'rgba(248, 218, 132, 0.22)';
+                ctx.lineWidth = is1900 ? 1.6 : 1;
+                ctx.beginPath();
+                ctx.moveTo(colX + 12, sy);
+                ctx.lineTo(colX + colW - 12, sy);
+                ctx.stroke();
+                ctx.setLineDash([]);
+
+                ctx.fillStyle = is1900 ? '#fde68a' : 'rgba(248, 218, 132, 0.58)';
+                ctx.font = is1900 ? '800 11.5px Vazirmatn, sans-serif' : '700 10px Vazirmatn, sans-serif';
+                ctx.textAlign = 'left';
+                const label = is1900 ? '✦ ۱۹۰۰ متر • جشنِ ۱۹ سالگی ✦' : `✦ ${toFa(mk)} متر • ۱۹ ✦`;
+                ctx.fillText(label, colX + 14, sy - 5);
+                ctx.restore();
+            }
+        }
+
+        /* =========================================================================
+           رسمِ کلِ صحنه‌ی بازی در هر فریم
+           ========================================================================= */
+        function render() {
+            ctx.save();
+            if (G.shake > 0.1) {
+                ctx.translate((Math.random() - 0.5) * G.shake, (Math.random() - 0.5) * G.shake);
+            }
+
+            // ۱. آسمون و جزئیاتش
+            drawSkyBackground();
+
+            // ۱.۵ خط‌های افتخارِ ۱۹۰ متری
+            if (G.mode === 'playing' || G.mode === 'paused') {
+                drawMilestone19Lines();
+            }
+
+            // ۲. انفجار فشفشه‌ها در لایه‌ی آسمون
+            for (let i = 0; i < G.fireworks.length; i++) {
+                const fw = G.fireworks[i];
+                if (fw.ringAlpha > 0) {
+                    ctx.save();
+                    ctx.globalAlpha = fw.ringAlpha * 0.45;
+                    ctx.strokeStyle = fw.color;
+                    ctx.lineWidth = 2;
+                    ctx.beginPath();
+                    ctx.arc(fw.x, fw.y, fw.ringR, 0, Math.PI * 2);
+                    ctx.stroke();
+                    ctx.restore();
+                }
+                for (let j = 0; j < fw.sparks.length; j++) {
+                    const sp = fw.sparks[j];
+                    if (sp.life <= 0) continue;
+                    ctx.save();
+                    ctx.globalAlpha = clamp(sp.life / sp.maxLife, 0, 1);
+                    ctx.fillStyle = sp.color;
+                    ctx.beginPath();
+                    ctx.arc(sp.x, sp.y, sp.r, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.restore();
+                }
+            }
+
+            // ۳. خطِ رکوردِ قبلی وسط آسمون
+            if (G.prevBestMeters > 20) {
+                const recWorldY = G.baseGroundY - G.prevBestMeters * CONFIG.pxPerMeter;
+                const recScreenY = recWorldY - G.cameraY;
+                if (recScreenY > -30 && recScreenY < viewH + 30) {
+                    ctx.save();
+                    ctx.setLineDash([7, 6]);
+                    ctx.strokeStyle = 'rgba(253, 224, 71, 0.52)';
+                    ctx.lineWidth = 1.5;
+                    ctx.beginPath();
+                    ctx.moveTo(colX + 10, recScreenY);
+                    ctx.lineTo(colX + colW - 10, recScreenY);
+                    ctx.stroke();
+                    ctx.setLineDash([]);
+                    ctx.fillStyle = '#fde68a';
+                    ctx.font = '700 11px Vazirmatn, sans-serif';
+                    ctx.textAlign = 'right';
+                    ctx.fillText(`رکوردِ قبلی: ${toFa(G.prevBestMeters)} متر`, colX + colW - 14, recScreenY - 6);
+                    ctx.restore();
+                }
+            }
+
+            // ۴. پلتفرم‌ها
+            for (let i = 0; i < G.platforms.length; i++) {
+                const pl = G.platforms[i];
+                const sy = pl.y - G.cameraY + pl.bounceAnim * 5;
+                if (sy < -40 || sy > viewH + 40) continue;
+                const sx = colX + pl.x;
+
+                ctx.save();
+                let gTop = '#fde68a', gBot = '#d97706', border = '#fffbeb';
+                if (pl.type === 'moving') {
+                    gTop = '#bae6fd'; gBot = '#0284c7'; border = '#f0f9ff';
+                } else if (pl.type === 'vanish') {
+                    gTop = '#fbcfe8'; gBot = '#db2777'; border = '#fdf2f8';
+                } else if (pl.type === 'break') {
+                    gTop = '#94a3b8'; gBot = '#475569'; border = '#cbd5e1';
+                    ctx.globalAlpha = pl.broken ? 0.55 : 0.88;
+                }
+
+                const pg = ctx.createLinearGradient(sx, sy, sx, sy + pl.h);
+                pg.addColorStop(0, gTop);
+                pg.addColorStop(1, gBot);
+                roundRectPath(ctx, sx, sy, pl.w, pl.h, 8);
+                ctx.fillStyle = pg;
+                ctx.fill();
+                ctx.strokeStyle = border;
+                ctx.lineWidth = 1.4;
+                ctx.stroke();
+
+                if (pl.type === 'break') {
+                    ctx.strokeStyle = '#1e293b';
+                    ctx.lineWidth = 1.6;
+                    ctx.beginPath();
+                    ctx.moveTo(sx + pl.w * 0.45, sy + 2);
+                    ctx.lineTo(sx + pl.w * 0.54, sy + pl.h * 0.5);
+                    ctx.lineTo(sx + pl.w * 0.46, sy + pl.h - 2);
+                    ctx.stroke();
+                }
+                ctx.restore();
+            }
+
+            // ۵. آیتم‌ها (فنر گل نرگس، فانوس جت‌پک، سپر ماه، سکه‌ی طلایی ۱۹، ستاره)
+            for (let i = 0; i < G.pickups.length; i++) {
+                const it = G.pickups[i];
+                const sx = colX + it.x;
+                const sy = it.y - G.cameraY + (it.plat ? 0 : Math.sin(it.phase) * 5);
+                if (sy < -40 || sy > viewH + 40) continue;
+
+                ctx.save();
+                if (it.kind === 'spring') {
+                    ctx.strokeStyle = '#4ade80';
+                    ctx.lineWidth = 2.6;
+                    ctx.beginPath();
+                    ctx.moveTo(sx, sy + 9);
+                    ctx.lineTo(sx, sy - 4);
+                    ctx.stroke();
+                    drawMiniDaffodil(ctx, sx, sy - 6, 10.5);
+                } else if (it.kind === 'jetpack') {
+                    const lg = ctx.createRadialGradient(sx, sy, 3, sx, sy, 20);
+                    lg.addColorStop(0, 'rgba(251, 191, 36, 0.55)');
+                    lg.addColorStop(1, 'rgba(251, 191, 36, 0)');
+                    ctx.fillStyle = lg;
+                    ctx.beginPath();
+                    ctx.arc(sx, sy, 20, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    roundRectPath(ctx, sx - 9, sy - 11, 18, 22, 7);
+                    ctx.fillStyle = '#fb923c';
+                    ctx.strokeStyle = '#fef3c7';
+                    ctx.lineWidth = 1.6;
+                    ctx.fill();
+                    ctx.stroke();
+
+                    ctx.fillStyle = '#fef08a';
+                    ctx.beginPath();
+                    ctx.arc(sx, sy, 4.5, 0, Math.PI * 2);
+                    ctx.fill();
+                } else if (it.kind === 'shield') {
+                    ctx.fillStyle = 'rgba(56, 189, 248, 0.25)';
+                    ctx.strokeStyle = '#bae6fd';
+                    ctx.lineWidth = 2;
+                    ctx.beginPath();
+                    ctx.arc(sx, sy, 14, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.stroke();
+                    ctx.fillStyle = '#e0f2fe';
+                    ctx.beginPath();
+                    ctx.arc(sx, sy, 6, 0.4, Math.PI * 2 - 0.8);
+                    ctx.fill();
+                } else if (it.kind === 'coin19') {
+                    // سکه‌ی طلاییِ درخشانِ ۱۹ سالگی
+                    const glow = ctx.createRadialGradient(sx, sy, 3, sx, sy, 20);
+                    glow.addColorStop(0, 'rgba(253, 224, 71, 0.65)');
+                    glow.addColorStop(1, 'rgba(253, 224, 71, 0)');
+                    ctx.fillStyle = glow;
+                    ctx.beginPath();
+                    ctx.arc(sx, sy, 20, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    const cg = ctx.createLinearGradient(sx - 12, sy - 12, sx + 12, sy + 12);
+                    cg.addColorStop(0, '#fff7cc');
+                    cg.addColorStop(0.5, '#f8da84');
+                    cg.addColorStop(1, '#d97706');
+                    ctx.fillStyle = cg;
+                    ctx.strokeStyle = '#fffbeb';
+                    ctx.lineWidth = 1.6;
+                    ctx.beginPath();
+                    ctx.arc(sx, sy, 12.5, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.stroke();
+
+                    ctx.fillStyle = '#451a03';
+                    ctx.font = '900 11px Vazirmatn, sans-serif';
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+                    ctx.fillText('۱۹', sx, sy + 0.8);
+                } else if (it.kind === 'star') {
+                    const glow = ctx.createRadialGradient(sx, sy, 2, sx, sy, 16);
+                    glow.addColorStop(0, 'rgba(254, 240, 138, 0.65)');
+                    glow.addColorStop(1, 'rgba(254, 240, 138, 0)');
+                    ctx.fillStyle = glow;
+                    ctx.beginPath();
+                    ctx.arc(sx, sy, 16, 0, Math.PI * 2);
+                    ctx.fill();
+                    drawStarShape(ctx, sx, sy, 5, 10, 4.5, '#fef08a');
+                }
+                ctx.restore();
+            }
+
+            // ۶. ابرهای اخمو و طوفانیِ سریع
+            for (let i = 0; i < G.enemies.length; i++) {
+                const en = G.enemies[i];
+                const sx = colX + en.x;
+                const sy = en.y - G.cameraY + Math.sin(en.phase) * (en.isFast ? 6 : 4);
+                if (sy < -60 || sy > viewH + 60) continue;
+
+                ctx.save();
+                ctx.translate(sx, sy);
+                const cg = ctx.createLinearGradient(0, -18, 0, 18);
+                if (en.isFast) {
+                    cg.addColorStop(0, '#be123c');
+                    cg.addColorStop(1, '#4c0519');
+                } else {
+                    cg.addColorStop(0, '#6d28d9');
+                    cg.addColorStop(1, '#3b0764');
+                }
+                ctx.fillStyle = cg;
+                ctx.strokeStyle = en.isFast ? '#fda4af' : '#c4b5fd';
+                ctx.lineWidth = 1.6;
+
+                ctx.beginPath();
+                ctx.arc(-11, 2, 12, 0, Math.PI * 2);
+                ctx.arc(11, 2, 12, 0, Math.PI * 2);
+                ctx.arc(0, -6, 14, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.stroke();
+
+                ctx.fillStyle = '#fef08a';
+                ctx.beginPath();
+                ctx.arc(-6, -1, 2.8, 0, Math.PI * 2);
+                ctx.arc(6, -1, 2.8, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.strokeStyle = '#1e1b4b';
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.moveTo(-10, -6);
+                ctx.lineTo(-3, -3);
+                ctx.moveTo(10, -6);
+                ctx.lineTo(3, -3);
+                ctx.stroke();
+                ctx.restore();
+            }
+
+            // ۷. ذرات و افکت‌ها
+            for (let i = 0; i < G.particles.length; i++) {
+                const pt = G.particles[i];
+                ctx.save();
+                ctx.globalAlpha = clamp(pt.life / pt.maxLife, 0, 1);
+                ctx.fillStyle = pt.color;
+                ctx.beginPath();
+                ctx.arc(pt.x, pt.y - G.cameraY, pt.r, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            }
+
+            // ۸. کاراکتر چیبیِ نرگس (با تاجِ ریزِ پرنسسِ ۱۹ سالگی!)
+            if (G.mode === 'playing' || G.mode === 'paused') {
+                const P = G.player;
+                drawChibiNarges(ctx, colX + P.x, P.y - G.cameraY, {
+                    scale: 1,
+                    facing: P.facing,
+                    time: G.time,
+                    vy: P.vy,
+                    vx: P.vx,
+                    squash: P.squash,
+                    mood: P.mood,
+                    blinking: P.blinkDur > 0,
+                    hasShield: P.hasShield,
+                    jetpack: P.jetpackTimer > 0,
+                    showCrown: true
+                });
+            }
+
+            // ۹. امتیازهای شناور
+            for (let i = 0; i < G.floatingTexts.length; i++) {
+                const ft = G.floatingTexts[i];
+                ctx.save();
+                ctx.globalAlpha = clamp(ft.life / ft.maxLife, 0, 1);
+                ctx.font = '800 13px Vazirmatn, sans-serif';
+                ctx.textAlign = 'center';
+                ctx.fillStyle = ft.color;
+                ctx.fillText(ft.text, ft.x, ft.y - G.cameraY);
+                ctx.restore();
+            }
+
+            ctx.restore();
+        }
+
+        function drawStarShape(c, cx, cy, spikes, outerR, innerR, color) {
+            let rot = (Math.PI / 2) * 3;
+            const step = Math.PI / spikes;
+            c.beginPath();
+            c.moveTo(cx, cy - outerR);
+            for (let i = 0; i < spikes; i++) {
+                c.lineTo(cx + Math.cos(rot) * outerR, cy + Math.sin(rot) * outerR);
+                rot += step;
+                c.lineTo(cx + Math.cos(rot) * innerR, cy + Math.sin(rot) * innerR);
+                rot += step;
+            }
+            c.closePath();
+            c.fillStyle = color;
+            c.fill();
+        }
+
+        /* =========================================================================
+           پرتره‌ی زنده‌ی نرگس توی منوی شروع
+           ========================================================================= */
+        function renderPortrait() {
+            if (G.mode !== 'menu') return;
+            pCtx.clearRect(0, 0, 140, 140);
+
+            pCtx.fillStyle = 'rgba(254, 240, 138, 0.72)';
+            [[24, 28, 1.8], [116, 34, 2], [28, 108, 1.4], [114, 96, 1.6]].forEach(([sx, sy, sr], idx) => {
+                pCtx.globalAlpha = 0.4 + 0.6 * (0.5 + 0.5 * Math.sin(G.time * 2.5 + idx));
+                pCtx.beginPath();
+                pCtx.arc(sx, sy, sr, 0, Math.PI * 2);
+                pCtx.fill();
+            });
+            pCtx.globalAlpha = 1;
+
+            const bob = Math.sin(G.time * 2.6) * 3;
+            const blink = (G.time % 3.6) > 3.46;
+            drawChibiNarges(pCtx, 70, 84 + bob, {
+                scale: 1.68,
+                facing: 1,
+                time: G.time,
+                mood: 'normal',
+                blinking: blink,
+                portrait: true,
+                showCrown: true
+            });
+        }
+
+        /* =========================================================================
+           کنترل‌های لمسی، ماوس و کیبورد
+           ========================================================================= */
+        canvas.addEventListener('pointerdown', (e) => {
+            if (G.mode !== 'playing') return;
+            G.input.pointerActive = true;
+            G.input.pointerTargetX = e.clientX;
+        });
+
+        window.addEventListener('pointermove', (e) => {
+            if (G.input.pointerActive && G.mode === 'playing') {
+                G.input.pointerTargetX = e.clientX;
+            }
+        });
+
+        window.addEventListener('pointerup', () => {
+            G.input.pointerActive = false;
+        });
+
+        window.addEventListener('pointercancel', () => {
+            G.input.pointerActive = false;
+        });
+
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') G.input.left = true;
+            if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') G.input.right = true;
+            if (e.key === 'Escape' || e.key === 'p' || e.key === 'P') {
+                if (G.mode === 'playing') pauseGame();
+                else if (G.mode === 'paused') resumeGame();
+            }
+        });
+
+        window.addEventListener('keyup', (e) => {
+            if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') G.input.left = false;
+            if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') G.input.right = false;
+        });
+
+        /* =========================================================================
+           دکمه‌های منو، مکث، صدا و کپیِ رکورد
+           ========================================================================= */
+        function startGame() {
+            sfx.unlock();
+            resetGame();
+            G.mode = 'playing';
+            startOverlay.classList.add('hidden');
+            pauseOverlay.classList.add('hidden');
+            pauseOverlay.classList.remove('flex');
+            gameOverOverlay.classList.add('hidden');
+            gameOverOverlay.classList.remove('flex');
+            hudLayer.classList.remove('hidden');
+        }
+
+        function pauseGame() {
+            if (G.mode !== 'playing') return;
+            G.mode = 'paused';
+            G.input.pointerActive = false;
+            pauseOverlay.classList.remove('hidden');
+            pauseOverlay.classList.add('flex');
+        }
+
+        function resumeGame() {
+            if (G.mode !== 'paused') return;
+            G.mode = 'playing';
+            pauseOverlay.classList.add('hidden');
+            pauseOverlay.classList.remove('flex');
+        }
+
+        startBtn.addEventListener('click', startGame);
+        retryBtn.addEventListener('click', startGame);
+        restartFromPauseBtn.addEventListener('click', startGame);
+        pauseBtn.addEventListener('click', pauseGame);
+        resumeBtn.addEventListener('click', resumeGame);
+
+        muteBtn.addEventListener('click', () => {
+            sfx.unlock();
+            sfx.muted = !sfx.muted;
+            soundOnIcon.classList.toggle('hidden', sfx.muted);
+            soundOffIcon.classList.toggle('hidden', !sfx.muted);
+        });
+
+        copyRecordBtn.addEventListener('click', () => {
+            const totalScore = G.maxMeters + G.bonusScore;
+            const biomeName = CONFIG.biomes[G.biomeIdx].name;
+            const msg = `رکوردِ جدیدم تو «پرشِ نرگس تا بی‌نهایت» 🌙🎂\nارتفاع: ${toFa(G.maxMeters)} متر (${biomeName})\nامتیاز کل: ${toFa(totalScore)}\nببینم می‌تونی بزنیش یا نه علی! 😌✨`;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(msg).then(() => {
+                    copyToast.textContent = 'کپی شد! الان بفرست تو تلگرام برای کل‌کل ✨';
+                    copyToast.style.opacity = '1';
+                }).catch(() => {
+                    copyToast.textContent = 'رکوردمون ثبت شد! اسکرین‌شات بگیر بفرست 💛';
+                    copyToast.style.opacity = '1';
+                });
+            } else {
+                copyToast.textContent = 'رکوردمون ثبت شد! اسکرین‌شات بگیر بفرست 💛';
+                copyToast.style.opacity = '1';
+            }
+        });
+
+        /* =========================================================================
+           حلقه‌ی اصلی انیمیشن و راه‌اندازی امن
+           ========================================================================= */
+        let lastTs = 0;
+        function mainLoop(ts) {
+            if (!lastTs) lastTs = ts;
+            const dt = Math.min((ts - lastTs) / 1000, 0.05);
+            lastTs = ts;
+
+            update(dt);
+            render();
+            renderPortrait();
+
+            requestAnimationFrame(mainLoop);
+        }
+
+        function initApp() {
+            resizeAll();
+            menuBestText.textContent = `بهترین رکورد: ${toFa(G.bestMeters)} متر`;
+            G.baseGroundY = viewH - 76;
+            requestAnimationFrame(mainLoop);
+        }
+
+        window.addEventListener('resize', resizeAll);
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initApp);
+        } else {
+            initApp();
+        }
+    </script>
+</body>
+</html>
